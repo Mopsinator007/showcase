@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scar Coaching</title>
+<meta name="description" content="Scar Coaching – 1:1 online coaching for strength and physique: a personal training plan, nutrition, weekly check-ins and a Discord community.">
+<meta name="theme-color" content="#09090b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238c1d2f'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='800' fill='%23fff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<!-- Link preview (WhatsApp, Instagram, Discord, iMessage, X). Once the site is online, change share.jpg below
+     to the full address, e.g. https://your-domain.com/share.jpg: some apps only show the image with the full address. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scar Coaching">
+<meta property="og:title" content="Scar Coaching">
+<meta property="og:description" content="1:1 online coaching for strength and physique: a personal training plan, nutrition, weekly check-ins and a Discord community.">
+<meta property="og:image" content="share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Scar Coaching: 1:1 online coaching for strength and physique">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.3.0/wdth.css">
+<!-- Showcase password (private preview). When the site goes live, delete this line and showcase-gate.js -->
+<script src="showcase-gate.js"></script>
+<script>{const d=document.documentElement;d.classList.add('js',matchMedia('(prefers-reduced-motion: reduce)').matches?'ready':'intro')}</script>
+<style>
+/* Scar Coaching — calm, confident, minimal. Near-black, one accent colour, Archivo. */
+@property --mx{syntax:'<percentage>';inherits:true;initial-value:72%}
+@property --my{syntax:'<percentage>';inherits:true;initial-value:28%}
+:root{
+ color-scheme:dark;
+ --bg:#09090b;--card:#111114;--card2:#16161a;
+ --ln:rgba(255,255,255,.08);--ln2:rgba(255,255,255,.14);
+ --ink:#f4f3f7;--ink2:#cfcdd8;--mu:#97949f;--mu2:#6b6973;
+ /* accent colour, now maroon (trial). To go back to violet, swap in the values from the comment below */
+ --co:#8c1d2f;--coh:#a3263a;--co2:#d04a5a;--co3:#e25e6c;--c1:178,34,54;--c2:208,74,90;--c3:226,94,108;--sb:#3b1b22;
+ /* violet: --co:#8b5cf6;--coh:#9a72ff;--co2:#a78bfa;--co3:#c4b5fd;--c1:139,92,246;--c2:167,139,250;--c3:196,181,253;--sb:#2c2540; */
+ /* dreamy glow: every accent glow on the page uses these, so tune them here */
+ --glow-text:0 0 12px rgba(var(--c3),.45),0 0 34px rgba(var(--c2),.4),0 0 80px rgba(var(--c1),.32);
+ --glow-btn:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(var(--c3),.1),0 10px 36px -10px rgba(var(--c1),.85),0 0 70px -12px rgba(var(--c2),.6);
+ --glow-soft:0 0 18px -2px rgba(var(--c1),.5),0 0 44px -10px rgba(var(--c2),.5);
+ --glow-dot:0 0 8px rgba(var(--c3),.85),0 0 22px rgba(var(--c1),.65),0 0 48px rgba(var(--c1),.35);
+ --glow-line:drop-shadow(0 0 4px rgba(var(--c3),.85)) drop-shadow(0 0 14px rgba(var(--c1),.7));
+ --ease:cubic-bezier(.2,.75,.2,1);--io:cubic-bezier(.76,0,.24,1);
+ --px:max(6vw,20px);
+ --ff:'Archivo Variable',Archivo,system-ui,-apple-system,'Segoe UI',sans-serif;
+ --chk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ --crs:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 4.5l7 7M11.5 4.5l-7 7' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+@media(min-width:900px){:root{--px:max(6vw,76px)}}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-behavior:smooth;scrollbar-color:var(--sb) var(--bg)}
+html.intro{overflow:hidden}
+body{margin:0;color:var(--ink);font:400 16.5px/1.65 var(--ff);overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:750;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,58px);font-stretch:112%;text-shadow:0 0 14px rgba(var(--c3),.22),0 0 42px rgba(var(--c1),.28),0 0 100px rgba(var(--c1),.2)}
+h3{font-size:19px;font-stretch:108%;letter-spacing:-.005em}
+::selection{background:rgba(var(--c1),.4);color:#fff}
+:focus-visible{outline:2px solid var(--co2);outline-offset:3px}
+.in{max-width:1200px;margin:0 auto}
+.sec{padding:clamp(96px,11vw,168px) var(--px)}
+.sh{display:grid;gap:18px;max-width:700px;margin-bottom:clamp(44px,5vw,76px)}
+.sh p{font-size:18px;color:var(--mu);max-width:54ch}
+.mu{color:var(--mu)}
+.gl{font-style:normal;color:var(--co3);text-shadow:var(--glow-text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--ink);font:600 15.5px/1 var(--ff);font-stretch:104%;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .25s,border-color .25s,color .25s,box-shadow .35s}
+.btn:hover{border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.04)}
+.btn.pri{background:var(--co);border-color:var(--co);color:#fff;box-shadow:var(--glow-btn)}
+.btn.pri:hover{background:var(--coh);border-color:var(--coh);box-shadow:var(--glow-btn),0 0 100px -8px rgba(var(--c1),.6)}
+.btn.sm{height:38px;padding:0 18px;font-size:14.5px}
+.btn .ar{width:16px;height:16px;transition:transform .35s var(--ease)}
+.btn:hover .ar{transform:translateX(3px)}
+.btn:disabled{opacity:.6;cursor:progress}
+.soon{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;border:1px solid rgba(var(--c2),.35);background:rgba(var(--c1),.12);color:var(--co3);font-size:10.5px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;line-height:1;box-shadow:var(--glow-soft);text-shadow:0 0 10px rgba(var(--c3),.55)}
+</style>
+</head>
+<body>
+
+<style>
+/* intro: wordmark rises, a line draws, then the page lifts open */
+#intro{position:fixed;inset:0;z-index:200;display:none;place-items:center;background:var(--bg);transition:transform 1.05s var(--io)}
+html.intro #intro{display:grid}
+#intro::before{content:"";position:absolute;inset:0;background:radial-gradient(34% 32% at 50% 50%,rgba(var(--c1),.22),transparent 70%),radial-gradient(70% 60% at 50% 50%,rgba(var(--c2),.07),transparent 72%);opacity:0;transition:opacity 1.4s}
+#intro.go::before{opacity:1}
+#intro::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--co2),transparent);filter:var(--glow-line);opacity:0;transition:opacity .3s}
+#intro.out{transform:translateY(-100%)}
+#intro.out::after{opacity:.9}
+.ib{position:relative;display:grid;justify-items:center;gap:24px;transition:opacity .5s,translate .7s var(--io)}
+#intro.out .ib{opacity:0;translate:0 -48px}
+.iw{display:flex;font-weight:800;font-stretch:125%;font-size:clamp(64px,12vw,160px);line-height:.9;letter-spacing:-.01em}
+.iw span{display:block;overflow:hidden;padding:.08em .005em .12em;margin:-.08em 0 -.12em}
+.iw b{display:block;font-weight:inherit;translate:0 115%}
+#intro.go .iw b{animation:iup 1s var(--ease) forwards;animation-delay:calc(var(--i)*75ms)}
+@keyframes iup{to{translate:0 0}}
+.il{width:min(320px,56vw);height:1px;background:linear-gradient(90deg,transparent,var(--co2) 25%,var(--co2) 75%,transparent);transform:scaleX(0);filter:var(--glow-line)}
+#intro.go .il{animation:iline 1s .5s var(--io) forwards}
+@keyframes iline{to{transform:scaleX(1)}}
+.is{font-size:clamp(12px,1.3vw,15px);font-weight:600;text-transform:uppercase;color:#b3b0bd;letter-spacing:1.2em;text-indent:1.2em;opacity:0}
+#intro.go .is{animation:isub 1.1s .75s var(--ease) forwards}
+@keyframes isub{to{opacity:1;letter-spacing:.62em;text-indent:.62em}}
+</style>
+<div id="intro" aria-hidden="true"><div class="ib"><div class="iw"><span><b style="--i:0">S</b></span><span><b style="--i:1">C</b></span><span><b style="--i:2">A</b></span><span><b style="--i:3">R</b></span></div><i class="il"></i><p class="is">Coaching</p></div></div>
+
+<style>
+/* page tracker on the left (desktop) and a thin top bar (mobile) */
+#prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;background:linear-gradient(90deg,var(--co),var(--co3));transform-origin:left;transform:scaleX(0);filter:var(--glow-line)}
+@media(min-width:900px){#prog{display:none}}
+.rail{position:fixed;left:clamp(20px,2.3vw,44px);top:50%;z-index:40;height:min(58vh,540px);translate:0 -50%;display:none;flex-direction:column;align-items:center;gap:16px;transition:opacity .8s var(--ease) .7s}
+@media(min-width:900px){.rail{display:flex}}
+html.js:not(.ready) .rail{opacity:0}
+.rn{font-size:11px;font-weight:600;line-height:1;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--mu2)}
+#rn{color:var(--ink)}
+#rn.sw{animation:sw .45s var(--ease)}
+@keyframes sw{from{opacity:0;translate:0 6px}}
+.rt{position:relative;flex:1;width:1px;background:var(--ln2)}
+.rf{position:absolute;inset:0;background:linear-gradient(var(--co3),var(--co));transform-origin:top;transform:scaleY(0);filter:var(--glow-line)}
+.rd{position:absolute;left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -11.5px;display:grid;place-items:center;text-decoration:none}
+.rd::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--bg);border:1px solid rgba(255,255,255,.3);transition:width .35s var(--ease),height .35s var(--ease),background .35s,border-color .35s,box-shadow .35s}
+.rd:hover::before{border-color:#fff}
+.rd.past::before{background:var(--co);border-color:var(--co);box-shadow:0 0 10px rgba(var(--c1),.65)}
+.rd.on::before{width:11px;height:11px;background:var(--co3);border-color:#fff;box-shadow:0 0 0 4px rgba(var(--c1),.18),var(--glow-dot)}
+.rd span{position:absolute;left:28px;top:50%;translate:-6px -50%;opacity:0;white-space:nowrap;padding:5px 10px;border-radius:8px;background:#141418;border:1px solid var(--ln);box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:12.5px;font-weight:600;color:var(--mu);pointer-events:none;transition:opacity .3s,translate .3s var(--ease),color .3s}
+.rail:hover .rd span{opacity:1;translate:0 -50%;pointer-events:auto}
+.rail .rd:hover span,.rd.on.flash span,.rail:hover .rd.on span{opacity:1;translate:0 -50%;color:var(--ink)}
+@media(min-width:1500px){.rd.on span{opacity:1;translate:0 -50%;color:var(--ink2);background:none;border-color:transparent;box-shadow:none}.rail:hover .rd.on span{background:#141418;border-color:var(--ln)}}
+/* top: one floating Apply button (opens apply.html in the on-site window) */
+.top{position:fixed;top:18px;right:max(var(--px),calc(50vw - 600px));z-index:50;transition:opacity .7s var(--ease) .55s,translate .7s var(--ease) .55s}
+html.js:not(.ready) .top{opacity:0;translate:0 -12px}
+</style>
+<div id="prog" aria-hidden="true"></div>
+<nav class="rail" id="rail" aria-label="Page sections"><span class="rn" id="rn">01</span><div class="rt" id="rt"><i class="rf" id="rf"></i></div><span class="rn" id="rtot">09</span></nav>
+<header class="top"><a class="btn pri sm" href="apply.html">Apply</a></header>
+
+<style>
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(100px,11vh,130px) var(--px) clamp(24px,9vh,110px);overflow:hidden;isolation:isolate;transition:--mx 1.4s var(--ease),--my 1.4s var(--ease)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(42% 46% at var(--mx) var(--my),rgba(var(--c1),.2),transparent 70%),radial-gradient(80% 75% at var(--mx) var(--my),rgba(var(--c2),.06),transparent 72%);pointer-events:none}
+.hin,.hfoot{width:100%;max-width:1200px;margin:0 auto}
+.hin{padding-bottom:clamp(44px,7vh,84px)}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
+.eyebrow::before{content:"";width:30px;height:1px;background:var(--co2);filter:var(--glow-line)}
+.name{margin:30px 0 0;font-size:120px;font-weight:800;line-height:.88;letter-spacing:-.025em;user-select:none;touch-action:pan-y}
+.name .ln{display:block;white-space:nowrap;overflow:hidden;padding:.05em 0 .15em;margin:-.05em 0 -.15em}
+.name.done .ln{overflow:visible}
+.name .ln+.ln{color:var(--co2);transition:text-shadow 1.6s var(--ease)}
+.name.done .ln+.ln{text-shadow:0 0 16px rgba(var(--c3),.35),0 0 50px rgba(var(--c2),.4),0 0 120px rgba(var(--c1),.34),0 0 220px rgba(var(--c1),.18)}
+.name .ch{display:inline-block;font-stretch:var(--w,125%);transition:font-stretch .5s var(--ease),translate 1.1s var(--ease);transition-delay:0s,calc(var(--i,0)*45ms + .12s)}
+html.js:not(.ready) .name .ch{translate:0 115%}
+.hrow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 56px;margin-top:clamp(30px,4vw,52px)}
+.lead{font-size:clamp(17px,1.4vw,19.5px);color:var(--ink2);max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hfoot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px 28px;padding:20px 0 24px;border-top:1px solid var(--ln)}
+.hr{transition:opacity 1s var(--ease),translate 1s var(--ease);transition-delay:calc(var(--d,0)*100ms + .35s)}
+html.js:not(.ready) .hr{opacity:0;translate:0 24px}
+.cue{justify-self:start;display:inline-flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mu);text-decoration:none;transition:color .2s}
+.cue:hover{color:var(--ink)}
+.cue i{position:relative;width:1px;height:30px;background:var(--ln2);overflow:hidden}
+.cue i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--co3);animation:cue 2.4s var(--io) infinite}
+@keyframes cue{to{top:100%}}
+.soc{justify-self:end;display:flex;align-items:center;gap:2px}
+.soc span{font-size:14px;font-weight:550;color:var(--mu);margin-right:12px}
+.soc a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--mu);border:1px solid transparent;transition:color .2s,border-color .2s,background .2s}
+.soc a:hover{color:var(--ink);border-color:var(--ln2);background:rgba(255,255,255,.03)}
+.soc svg{width:19px;height:19px}
+/* sponsor */
+.sp{justify-self:center;display:flex;align-items:center;gap:18px}
+.spk{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mu2);white-space:nowrap}
+.spg{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.spi{display:flex;align-items:center;gap:12px}
+.spn{position:relative;display:inline-flex;align-items:center;gap:5px;padding:6px 0;font-size:15px;font-weight:750;font-stretch:118%;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);text-decoration:none;transition:color .3s,text-shadow .3s}
+a.spn:hover,a.spn:focus-visible{color:var(--co2);text-shadow:var(--glow-text)}
+.spn .up{width:11px;height:11px;opacity:0;translate:-3px 2px;transition:opacity .25s,translate .25s var(--ease)}
+a.spn:hover .up,a.spn:focus-visible .up{opacity:1;translate:0 0}
+.spc{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 13px;border-radius:999px;border:1px solid rgba(var(--c2),.4);background:rgba(var(--c1),.07);color:var(--co3);font:700 12.5px/1 var(--ff);font-stretch:118%;letter-spacing:.16em;cursor:pointer;box-shadow:var(--glow-soft);text-shadow:0 0 10px rgba(var(--c3),.55);transition:background .25s,border-color .25s,color .25s,box-shadow .3s}
+.spc:hover{background:rgba(var(--c1),.16);border-color:rgba(var(--c2),.65);box-shadow:var(--glow-soft),0 0 40px -6px rgba(var(--c1),.6)}
+.spc svg{width:13px;height:13px;opacity:.75}
+.spc.ok{background:var(--co);border-color:var(--co);color:#fff;letter-spacing:.06em;box-shadow:var(--glow-btn)}
+@media(max-width:1000px){.soc span{display:none}}
+@media(max-width:600px){.eyebrow{font-size:11px;letter-spacing:.12em;gap:10px}.eyebrow::before{width:20px}}
+@media(max-width:760px){.hfoot{grid-template-columns:1fr auto}.sp{grid-column:1/-1;order:-1;justify-self:start;flex-wrap:wrap;gap:10px 18px}}
+</style>
+<section class="hero" id="top">
+ <div class="hin">
+  <p class="eyebrow hr" style="--d:0">1:1 online coaching · strength &amp; physique</p>
+  <h1 class="name" id="name" aria-label="Scar Coaching"><span class="ln">Scar</span><span class="ln">Coaching</span></h1>
+  <div class="hrow">
+   <p class="lead hr" style="--d:2">A plan that fits your everyday life, and a coach who looks at your numbers <em class="gl">every week</em>. You put in the work, Scar makes sure it pays off.</p>
+   <div class="cta hr" style="--d:3"><a class="btn pri" href="apply.html">Apply now<svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn" href="#rabatte">Discounts</a></div>
+  </div>
+ </div>
+ <div class="hfoot hr" style="--d:4">
+  <a class="cue" href="#story"><i></i>Scroll</a>
+  <div class="sp" id="sponsoren"><span class="spk">Sponsored by</span><div class="spg" id="spg"></div></div>
+  <div class="soc" id="soc"></div>
+ </div>
+</section>
+
+<main>
+<style>
+/* story video, the section right under the start screen */
+.sty{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(40px,7vw,120px);align-items:center}
+.stt{display:grid;gap:22px;max-width:620px}
+.stt h2 em{font-style:normal;color:var(--co2)}
+.stt .big{font-size:clamp(19px,1.7vw,23px);line-height:1.55;color:var(--ink2)}
+.vid{margin:0;display:grid;gap:12px}
+.vbox{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;border:1px solid var(--ln);background:#0f0f12;box-shadow:0 40px 90px -40px rgba(var(--c1),.6)}
+.vplay{position:absolute;inset:0;display:block;padding:0;border:0;background:none;color:#fff;cursor:pointer}
+.vplay:focus-visible{outline-offset:-4px}
+.vplay img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8;transition:opacity .4s,transform 1.2s var(--ease)}
+.vplay::after{content:"";position:absolute;inset:0;background:radial-gradient(55% 40% at 50% 50%,rgba(var(--c1),.28),transparent 70%),linear-gradient(180deg,transparent 55%,rgba(9,9,11,.7))}
+.vplay:hover img{opacity:.95;transform:scale(1.03)}
+.vbtn{position:absolute;left:50%;top:50%;z-index:1;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;display:grid;place-items:center;background:var(--co);box-shadow:var(--glow-btn);transition:transform .35s var(--ease),background .25s}
+.vplay:hover .vbtn{transform:scale(1.08);background:var(--coh)}
+.vbtn svg{width:26px;height:26px;margin-left:4px}
+.vbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.vnote{font-size:13.5px;color:var(--mu2)}
+.vnote:empty{display:none}
+@media(max-width:860px){.sty{grid-template-columns:1fr}.vid{max-width:420px}}
+</style>
+<section class="sec" id="story"><div class="in sty">
+ <div class="stt">
+  <h2>From anorexic <em>to aesthetic</em></h2>
+  <p class="big">My transformation, in my own words: how I got from anorexia to where I am today.</p>
+ </div>
+ <figure class="vid"><div class="vbox" id="vbox"></div><figcaption class="vnote" id="vnote"></figcaption></figure>
+</div></section>
+
+<style>
+.fit{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ln)}
+.fcol{padding-top:36px}
+.fcol:first-child{padding-right:clamp(28px,4vw,64px)}
+.fcol+.fcol{padding-left:clamp(28px,4vw,64px);border-left:1px solid var(--ln)}
+.fcol h3{font-size:12.5px;font-weight:600;font-stretch:100%;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+.yes h3{color:var(--co3);text-shadow:var(--glow-text)}.no h3{color:var(--mu)}
+.fcol ul{list-style:none;margin:0;padding:0}
+.fcol li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:17px 0;border-bottom:1px solid var(--ln);font-size:16.5px;color:var(--ink2)}
+.no li{color:var(--mu)}
+.fcol li::before{content:"";width:17px;height:17px;margin-top:4px;-webkit-mask:var(--chk) center/contain no-repeat;mask:var(--chk) center/contain no-repeat;background:var(--co2)}
+.no li::before{-webkit-mask-image:var(--crs);mask-image:var(--crs);background:var(--mu2)}
+@media(max-width:760px){.fit{grid-template-columns:1fr}.fcol:first-child{padding-right:0}.fcol+.fcol{padding-left:0;border-left:0;padding-top:52px}}
+</style>
+<section class="sec" id="fit"><div class="in">
+ <div class="sh"><h2>Is this coaching right for you?</h2><p>Coaching works best when it suits where you are right now. Have a look at both lists before you apply.</p></div>
+ <div class="fit">
+  <div class="fcol yes"><h3>A good fit if you …</h3><ul><li>have a clear goal: getting stronger, building muscle or losing fat.</li><li>stick to a plan even when motivation dips.</li><li>are happy to track your numbers and share them every week.</li><li>want honest feedback, even when it is uncomfortable.</li><li>want to understand why something works, not just tick boxes.</li></ul></div>
+  <div class="fcol no"><h3>Probably not, if you …</h3><ul><li>are looking for a shortcut or a miracle fix.</li><li>expect results without training regularly.</li><li>would rather not hear criticism of your training.</li><li>can’t fit in two to three sessions a week.</li><li>only want a plan to follow on your own, without any feedback.</li></ul></div>
+ </div>
+</div></section>
+
+<style>
+.pil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px clamp(22px,2.6vw,40px)}
+.pi{position:relative;display:grid;gap:12px;align-content:start;padding-top:28px;border-top:1px solid var(--ln)}
+.pi::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:1px;background:linear-gradient(90deg,var(--co3),var(--co));transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease);filter:var(--glow-line)}
+.pi:hover::before{transform:scaleX(1)}
+.pn{font-size:12.5px;font-weight:600;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:var(--co2);text-shadow:var(--glow-text)}
+.pi h3{font-size:21px}
+.pi p{color:var(--mu);font-size:15.5px}
+.pi ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;font-size:14.5px;color:var(--ink2)}
+.pi li{display:flex;align-items:baseline;gap:10px}
+.pi li::before{content:"";width:4px;height:4px;flex:none;border-radius:50%;background:var(--co2);translate:0 -3px;box-shadow:0 0 8px rgba(var(--c2),.85)}
+@media(max-width:980px){.pil{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pil{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="leistungen"><div class="in">
+ <div class="sh"><h2>What the coaching includes</h2><p>Training, food, feedback and the people around you. Each part makes the others work better.</p></div>
+ <div class="pil" id="pil"></div>
+</div></section>
+
+<style>
+.tfg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.2vw,32px)}
+.tf{display:flex;flex-direction:column;gap:20px}
+.ba{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:18px;border:1px solid var(--ln);background:#0f0f12;touch-action:pan-y;--p:50%}
+.ba .l{position:absolute;inset:0;background:#0f0f12}.ba .af{background:radial-gradient(70% 55% at 50% 35%,rgba(var(--c1),.22),transparent 70%),#16161b;clip-path:inset(0 0 0 var(--p))}
+.ba .l>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* silhouette, shown until a real photo is added */
+.phd{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;color:#26252c}
+.phd svg{height:80%;width:auto;max-width:100%;display:block}
+.ba .af .phd{color:rgba(var(--c2),.34);filter:drop-shadow(0 0 26px rgba(var(--c1),.5))}
+.ba .hd{position:absolute;top:0;bottom:0;left:var(--p);width:1px;background:rgba(255,255,255,.85);pointer-events:none}
+.ba .hd::after{content:"";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6' fill='none' stroke='%2309090b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;box-shadow:0 6px 20px rgba(0,0,0,.45);transition:transform .3s var(--ease)}
+.ba:hover .hd::after{transform:scale(1.08)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
+.ba:focus-within{outline:2px solid var(--co2);outline-offset:2px}
+.ba .lb{position:absolute;bottom:12px;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(9,9,11,.72);pointer-events:none}.ba .lb.b{left:12px}.ba .lb.a{right:12px;background:var(--co);box-shadow:var(--glow-soft)}
+.tfb{display:grid;gap:10px;cursor:pointer}
+.tft{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}.tf.me .tft{color:var(--co2);text-shadow:0 0 12px rgba(var(--c2),.55)}
+.tfb q{font-size:16.5px;color:var(--ink2);quotes:"“" "”"}
+.tfn{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:4px;font-weight:650;font-size:15px}
+.more{display:inline-flex;align-items:center;gap:8px;padding:6px 0;border:0;background:none;color:var(--mu);font:600 14px var(--ff);cursor:pointer;transition:color .2s}
+.more .ar{width:14px;height:14px;transition:transform .35s var(--ease)}
+.tfb:hover .more{color:var(--ink)}.tfb:hover .more .ar{transform:translateX(3px)}
+.tnote{margin-top:40px;font-size:13.5px;color:var(--mu2)}
+@media(max-width:980px){.tfg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.tfg{grid-template-columns:1fr}.ba{aspect-ratio:5/4}}
+</style>
+<section class="sec" id="transformationen"><div class="in">
+ <div class="sh"><h2>Real change</h2><p>Drag the slider to compare before and after. Tap a card to read the full story.</p></div>
+ <div class="tfg" id="tfg"></div>
+ <p class="tnote">Results differ from person to person and depend on where you start, how consistent you are and your health.</p>
+</div></section>
+
+<style>
+dialog{border:0;padding:0;background:transparent;color:var(--ink);width:min(1040px,94vw);max-width:none;max-height:92vh;overflow:visible}
+dialog::backdrop{background:rgba(5,5,7,.76);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.dl{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);background:var(--card);border:1px solid var(--ln2);border-radius:24px;overflow:hidden;max-height:92vh;box-shadow:0 40px 140px -40px rgba(var(--c1),.5)}
+dialog[open] .dl{animation:rise .5s var(--ease)}
+@keyframes rise{from{opacity:0;translate:0 24px;scale:.98}}
+.dl .ba{aspect-ratio:auto;min-height:100%;border:0;border-radius:0}
+.dt{padding:clamp(24px,3vw,40px);overflow:auto;display:grid;gap:18px;align-content:start}
+.dt h3{font-size:clamp(26px,3vw,38px);font-stretch:112%}
+.dx{position:absolute;top:14px;right:14px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);background:rgba(17,17,20,.85);color:var(--ink);font-size:15px;cursor:pointer;transition:border-color .2s}
+.dx:hover{border-color:rgba(255,255,255,.4)}
+.vt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.vt th{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mu2);text-align:right;padding:4px 0 8px}
+.vt th:first-child,.vt td:first-child{text-align:left}
+.vt td{padding:11px 0;border-top:1px solid var(--ln);text-align:right;font-weight:650;white-space:nowrap}.vt td:first-child{font-weight:400;color:var(--mu);white-space:normal}
+.tl{list-style:none;padding:0;margin:4px 0 0}
+.tl li{position:relative;padding:0 0 18px 30px;opacity:0;translate:0 8px}
+dialog[open] .tl li{animation:tin .5s var(--ease) forwards;animation-delay:calc(var(--d)*110ms + .15s)}
+@keyframes tin{to{opacity:1;translate:0 0}}
+.tl li::before{content:"";position:absolute;left:5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--co2);box-shadow:0 0 0 4px rgba(var(--c1),.14),var(--glow-dot)}
+.tl li::after{content:"";position:absolute;left:9px;top:24px;bottom:4px;width:1px;background:var(--ln2)}.tl li:last-child::after{display:none}
+.tl b{display:block;font-weight:650;margin-bottom:2px}
+blockquote{margin:0;padding:2px 0 2px 18px;border-left:2px solid var(--co2);font-size:18px;font-weight:500;line-height:1.5}
+.dact{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+@media(max-width:820px){.dl{grid-template-columns:1fr;overflow:auto}.dl .ba{aspect-ratio:4/3;min-height:0}.dt{overflow:visible}}
+/* on-site window for Apply, Imprint and Privacy: the page loads inside it */
+#pdlg{width:min(880px,94vw)}
+.pgw{position:relative;height:min(900px,88vh);height:min(900px,88dvh);background:var(--card);border:1px solid var(--ln2);border-radius:24px;overflow:hidden;box-shadow:0 40px 140px -40px rgba(var(--c1),.5);transition:height .35s var(--ease)}
+dialog[open] .pgw{animation:rise .5s var(--ease)}
+.pgw iframe{display:block;width:100%;height:100%;border:0;opacity:0;transition:opacity .35s var(--ease)}
+.pgw.ld iframe{opacity:1}
+</style>
+<dialog id="dlg" aria-labelledby="dtt"><div class="dl"><button class="dx" id="dx" type="button" aria-label="Close">✕</button><div id="dba"></div><div class="dt" id="dt"></div></div></dialog>
+<dialog id="pdlg" aria-label="Page"><div class="pgw" id="pgw"><button class="dx" id="pdx" type="button" aria-label="Close">✕</button><iframe id="pfr" title="Page"></iframe></div></dialog>
+
+<style>
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,2.6vw,40px)}
+.steps::before,.steps::after{content:"";position:absolute;top:20px;left:20px;right:20px;height:1px;background:var(--ln2)}
+.steps::after{background:linear-gradient(90deg,var(--co3),var(--co));transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease) .15s;filter:var(--glow-line)}
+.steps.lit::after{transform:scaleX(1)}
+.st{position:relative;display:grid;gap:12px;align-content:start}
+.st i{width:41px;height:41px;margin-bottom:10px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--ln2);font-style:normal;font-weight:600;font-size:13px;font-variant-numeric:tabular-nums;color:var(--mu);transition:border-color .5s,color .5s,box-shadow .5s,text-shadow .5s}
+.steps.lit .st i{border-color:var(--co2);color:var(--co3);box-shadow:0 0 0 4px rgba(var(--c1),.08),0 0 28px -4px rgba(var(--c1),.6);text-shadow:0 0 10px rgba(var(--c3),.6)}
+.steps.lit .st:nth-child(2) i{transition-delay:.55s}.steps.lit .st:nth-child(3) i{transition-delay:.95s}.steps.lit .st:nth-child(4) i{transition-delay:1.3s}
+.st p{color:var(--mu);font-size:15.5px}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr;row-gap:44px}.steps::before,.steps::after{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="ablauf"><div class="in">
+ <div class="sh"><h2>How to get started</h2><p>From your application to your first check-in in four steps.</p></div>
+ <div class="steps" id="steps">
+  <div class="st"><i>01</i><h3>Apply</h3><p>Answer four short questions right here on the page.</p></div>
+  <div class="st"><i>02</i><h3>Intro call</h3><p>A short call about your goal, experience and schedule, and whether the coaching suits you. Free, with no obligation.</p></div>
+  <div class="st"><i>03</i><h3>Your plan</h3><p>You get your training plan and nutrition targets, matched to your level, your equipment and your day-to-day life.</p></div>
+  <div class="st"><i>04</i><h3>Better every week</h3><p>You train and track, send in your check-in, and the plan keeps getting adjusted.</p></div>
+ </div>
+</div></section>
+
+<style>
+/* discounts: the code discount (available now) and student discounts (soon) */
+.dsc{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.pk,.sd{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(28px,3.8vw,52px);border-radius:28px;border:1px solid var(--ln);background:var(--card)}
+.pk{border-color:rgba(var(--c2),.32);background:radial-gradient(70% 120% at 0% 0%,rgba(var(--c1),.24),transparent 60%),radial-gradient(45% 80% at 100% 100%,rgba(var(--c1),.13),transparent 60%),var(--card);box-shadow:inset 0 1px 0 rgba(var(--c3),.1),0 30px 120px -50px rgba(var(--c1),.65),0 0 60px -30px rgba(var(--c2),.4)}
+.dsc .soon{height:28px;padding:0 12px;font-size:11.5px}
+.soon.dot::before{content:"";width:6px;height:6px;margin-right:8px;border-radius:50%;background:var(--co2);animation:ping 2.2s var(--ease) infinite}
+@keyframes ping{0%{box-shadow:0 0 8px rgba(var(--c3),.85),0 0 0 0 rgba(var(--c2),.6)}70%,100%{box-shadow:0 0 8px rgba(var(--c3),.85),0 0 0 7px rgba(var(--c2),0)}}
+.pk h2{margin-top:24px;font-size:clamp(32px,3.7vw,52px);max-width:16ch}
+.pks{list-style:none;align-self:stretch;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.pks li{display:grid;align-content:start;gap:6px;padding-top:16px;border-top:1px solid var(--ln2);font-size:15px;color:var(--mu)}
+.pks li::before{counter-increment:s;content:"0" counter(s);font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--co2);text-shadow:0 0 10px rgba(var(--c2),.6)}
+.pks b{font-size:16.5px;font-weight:650;color:var(--ink)}
+.pks a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--ln2);transition:color .2s,border-color .2s}
+.pks a:hover{color:var(--co3);border-color:var(--co2);text-shadow:0 0 12px rgba(var(--c2),.5)}
+.pka{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:auto;padding-top:36px}
+.sd h3{margin-top:24px;font-size:26px}
+.sd p{margin:12px 0 28px;color:var(--mu)}
+.sd .btn{margin-top:auto}
+@media(max-width:900px){.dsc{grid-template-columns:1fr}}
+@media(max-width:620px){.pks{grid-template-columns:1fr;gap:16px}}
+/* claim popup */
+#cdlg{width:min(580px,94vw)}
+.cl{position:relative;padding:clamp(26px,3.4vw,40px);border-radius:24px;border:1px solid var(--ln2);background:var(--card);max-height:92vh;overflow:auto;box-shadow:0 40px 140px -40px rgba(var(--c1),.5)}
+dialog[open] .cl{animation:rise .5s var(--ease)}
+.clf,.cok{display:grid;gap:18px}
+.cl [hidden]{display:none!important}
+.kick{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--co2);text-shadow:0 0 12px rgba(var(--c2),.55)}
+.cl h3{margin-top:-8px;padding-right:44px;font-size:clamp(26px,3vw,34px);font-stretch:112%}
+.cok h3{margin-top:0}
+.cok .btn{justify-self:start}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cl label{display:grid;gap:8px;font-weight:500;font-size:15px;color:var(--ink2)}
+.cl input{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--ln2);background:var(--bg);color:var(--ink);font:16px var(--ff);transition:border-color .2s,box-shadow .25s}
+.cl input:focus{outline:0;border-color:var(--co2);box-shadow:0 0 0 3px rgba(var(--c1),.14),0 0 26px -6px rgba(var(--c1),.6)}
+.cl input.bad{border-color:#f87171}
+.cl .ql{margin:0 0 8px}
+.cl .err{margin:0}
+.cl .err:empty,.cst:empty{display:none}
+.clf>.btn{width:100%}
+.or{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mu2)}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--ln)}
+.cst{font-size:14px;color:var(--co3);text-shadow:0 0 12px rgba(var(--c2),.45)}
+.cla{display:flex;flex-wrap:wrap;gap:10px}
+.cla .btn{flex:1 1 auto}
+.cla svg:not(.ar){width:18px;height:18px}
+.fine{font-size:13px;color:var(--mu2)}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+/* file picker for the order screenshot: click or drop a file */
+.up{position:relative;display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(var(--c2),.4);background:rgba(var(--c1),.05);transition:border-color .2s,background .2s,box-shadow .25s}
+.up:hover,.up.drag{border-color:var(--co2);background:rgba(var(--c1),.11);box-shadow:0 0 32px -8px rgba(var(--c1),.5)}
+.up:focus-within{outline:2px solid var(--co2);outline-offset:2px}
+.up.has{border-style:solid;border-color:rgba(var(--c2),.55);box-shadow:0 0 26px -10px rgba(var(--c1),.55)}
+.up.bad{border-color:#f87171}.up.bad small{color:#f87171}
+.up input[type=file]{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
+.upi{flex:none;width:46px;height:46px;border-radius:10px;display:grid;place-items:center;overflow:hidden;background:var(--bg);border:1px solid var(--ln2);color:var(--co2)}
+.upi svg{width:20px;height:20px}
+.upi img{display:none;width:100%;height:100%;object-fit:cover}
+.up.pic .upi svg{display:none}.up.pic .upi img{display:block}
+.upt{min-width:0}
+.upt b{display:block;font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upt small{display:block;margin-top:2px;font-size:13px;color:var(--mu2)}
+</style>
+<section class="sec" id="rabatte"><div class="in dsc">
+ <article class="pk pkx" id="pk">
+  <span class="soon dot">Available now</span>
+  <h2>Used code <em class="gl" data-pk="code">SCAR</em>? Get <span data-pk="off">€15 off</span> coaching.</h2>
+  <ol class="pks">
+   <li><b>Shop</b><span>Order at <a data-pk="shop" href="https://yunak.shop/" target="_blank" rel="noopener">Yunak</a> with code <span data-pk="code">SCAR</span>.</span></li>
+   <li><b>Screenshot</b><span>Take a screenshot of your order confirmation.</span></li>
+   <li><b>DM Scar</b><span>Send it on Instagram or Discord and get your discount.</span></li>
+  </ol>
+  <div class="pka"><button type="button" class="btn pri" id="claim">Claim your discount<svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><span id="pkcp"></span></div>
+ </article>
+ <article class="sd">
+  <span class="soon">Coming soon</span>
+  <h3>Student discounts</h3>
+  <p>Still in school or at university? Coaching will soon be cheaper for students. Select “I’m a student” when you apply, so Scar knows.</p>
+  <a class="btn" href="apply.html?student=1">Apply as a student<svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+ </article>
+</div></section>
+<dialog id="cdlg" aria-labelledby="clt"><div class="cl">
+ <button class="dx" id="cdx" type="button" aria-label="Close">✕</button>
+ <form class="clf" id="clf" novalidate>
+  <p class="kick">Code discount</p>
+  <h3 id="clt">Claim your <span data-pk="claim">€15 off</span></h3>
+  <p class="mu">Ordered at <span data-pk="shop">Yunak</span> with code <span data-pk="code">SCAR</span>? Send Scar your order and the discount is yours.</p>
+  <div class="row2"><label>Order number<input id="ord" placeholder="#1234" maxlength="40" autocomplete="off"></label><label>Instagram, Discord or email<input id="cct" placeholder="@yourname" maxlength="100"></label></div>
+  <div><p class="ql">Order screenshot</p><div class="up" id="cup"><input type="file" id="cshot" accept="image/*,application/pdf" aria-label="Order screenshot"><span class="upi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg><img alt=""></span><span class="upt"><b>Attach your order screenshot</b><small>Click or drop it here · image or PDF, max 10 MB</small></span></div></div>
+  <label class="agree"><input type="checkbox" id="cagr"><span>I agree that my order details and screenshot are sent by email so Scar can check my discount. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></span></label>
+  <p class="err" id="cerr" aria-live="polite"></p>
+  <button type="submit" class="btn pri" id="csend"><span>Send claim</span><svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+  <p class="or">or send it by DM</p>
+  <div class="cla"><a class="btn" id="cig" data-dm="ig" href="https://ig.me/m/ssscarammm" target="_blank" rel="noopener">Instagram</a><a class="btn" id="cdc" data-dm="dc" href="https://discord.gg/kH8n5ZMksV" target="_blank" rel="noopener">Discord</a></div>
+  <p class="cst" id="cst" aria-live="polite"></p>
+  <p class="fine">Scar checks every order before giving the discount. One discount per order.</p>
+ </form>
+ <div class="cok" id="cok" hidden><div class="okc" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></div><h3>Claim sent</h3><p class="mu" id="cokp">Scar checks your order and gets back to you soon.</p><button type="button" class="btn" id="cclose">Close</button></div>
+</div></dialog>
+
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,96px);align-items:center}
+.pf{position:relative;margin:0;aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:1px solid var(--ln);background:radial-gradient(90% 60% at 50% 0%,rgba(var(--c1),.2),transparent 70%),radial-gradient(80% 50% at 50% 100%,rgba(var(--c1),.08),transparent 70%),var(--card);box-shadow:0 30px 100px -50px rgba(var(--c1),.55)}
+.pf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:scale 1.2s var(--ease)}
+.pf.has:hover img{scale:1.03}
+.pf .phd{color:rgba(var(--c2),.3);filter:drop-shadow(0 0 30px rgba(var(--c1),.5))}
+.pf.has .phd{display:none}
+.abt{display:grid;gap:22px}
+.abt h2{margin-bottom:4px}
+.abt .big{font-size:clamp(19px,1.7vw,23px);line-height:1.55;color:var(--ink2)}
+.aka{margin-top:-14px;font-size:15px;color:var(--mu)}
+.aka b{font-weight:650;color:var(--co2);text-shadow:0 0 12px rgba(var(--c2),.5)}
+/* facts row: the numbers are set in FACTS in the script settings */
+.stats{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.stat{display:grid;align-content:start;gap:4px;padding:18px 14px 18px 0}
+.stat+.stat{padding-left:20px;border-left:1px solid var(--ln)}
+.stat b{font-size:clamp(26px,2.6vw,36px);font-weight:750;font-stretch:115%;line-height:1.05;letter-spacing:-.01em;color:var(--ink);text-shadow:0 0 14px rgba(var(--c3),.18),0 0 40px rgba(var(--c1),.25)}
+.stat span{font-size:13.5px;line-height:1.4;color:var(--mu)}
+.stats[hidden]{display:none}
+@media(max-width:520px){.stat{padding-right:8px}.stat+.stat{padding-left:12px}.stat b{font-size:22px;font-stretch:100%}.stat span{font-size:12.5px}}
+.dcb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:10px;padding:20px 20px 20px 24px;border-radius:20px;border:1px solid var(--ln);background:var(--card)}
+.dcb p{flex:1 1 240px;color:var(--ink2)}
+@media(max-width:860px){.ab{grid-template-columns:1fr}.pf{max-width:420px}}
+</style>
+<section class="sec" id="ueber"><div class="in ab">
+ <figure class="pf" id="pf"><div class="phd"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><circle cx="50" cy="38" r="17"/><path d="M14 100c2-20 17-32 36-32s34 12 36 32z"/></svg></div></figure>
+ <div class="abt">
+  <h2>Hi, I’m Siv.</h2>
+  <p class="aka">Online I go by <b>Scar</b> · @ssscarammm</p>
+  <p class="big">I know what the beginning feels like, because I have been there myself. Today I help others make the same journey: with a <em class="gl">plan that fits their life</em>, <em class="gl">honest feedback</em> and a <em class="gl">community</em> that keeps them going.</p>
+  <p class="mu">No hype and no crash diets, just training you actually stick with.</p>
+  <div class="stats" id="stats"></div>
+  <div class="dcb"><p>Questions, progress and motivation: in the Discord community you never train alone.</p><a class="btn pri" href="https://discord.gg/kH8n5ZMksV" target="_blank" rel="noopener">Join the Discord<svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+ </div>
+</div></section>
+
+<style>
+.fq{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,96px);align-items:start}
+.fq .sh{position:sticky;top:110px;margin:0}
+.faq{border-top:1px solid var(--ln)}
+.faq details{border-bottom:1px solid var(--ln)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;list-style:none;cursor:pointer;font-weight:600;font-size:17px;transition:color .2s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--co3);text-shadow:0 0 14px rgba(var(--c2),.5)}
+.faq summary i{position:relative;width:14px;height:14px;flex:none}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:0;top:50%;width:14px;height:1.5px;margin-top:-.75px;background:currentColor;transition:transform .35s var(--ease)}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i::after{transform:rotate(0)}
+.faq details p{padding:0 40px 24px 0;color:var(--mu)}
+.faq details[open] p{animation:fd .5s var(--ease)}
+@keyframes fd{from{opacity:0;translate:0 -6px}}
+@media(max-width:860px){.fq{grid-template-columns:1fr}.fq .sh{position:static}}
+</style>
+<section class="sec" id="faq"><div class="in fq">
+ <div class="sh"><h2>Questions and answers</h2><p>Anything else? Ask Scar on Instagram or in the Discord.</p></div>
+ <div class="faq" id="faqs"></div>
+</div></section>
+
+<style>
+.apply{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,96px);align-items:start}
+.apply .sh{margin:0}
+/* start card: pick a goal, then the real application (apply.html) opens in the on-site window */
+.form{display:grid;gap:18px;padding:clamp(24px,3vw,40px);border-radius:24px;border:1px solid var(--ln);background:var(--card)}
+.qn{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mu2)}
+.form h3{font-size:23px}
+.ql{margin-top:8px;font-weight:500;font-size:15px;color:var(--ink2)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--ink2);font:500 15px var(--ff);cursor:pointer;transition:border-color .2s,background .2s,color .2s,box-shadow .25s}
+.opts button:hover{border-color:rgba(255,255,255,.32);color:var(--ink)}
+.opts button.on{border-color:var(--co2);background:rgba(var(--c1),.14);color:#fff;box-shadow:var(--glow-soft)}
+.navb{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 20px;margin-top:10px}
+.ahint{font-size:14px;color:var(--mu2)}
+/* consent checkbox (discount claim) */
+label.agree{display:flex;align-items:flex-start;gap:11px;font-size:14px;font-weight:400;line-height:1.5;color:var(--mu);cursor:pointer}
+.agree input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:1px 0 0;padding:0;border-radius:6px;border:1px solid var(--ln2);background:var(--bg);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .25s}
+.agree input[type=checkbox]::after{content:"";width:12px;height:12px;-webkit-mask:var(--chk) center/contain no-repeat;mask:var(--chk) center/contain no-repeat;background:#fff;transform:scale(0);transition:transform .2s var(--ease)}
+.agree input[type=checkbox]:checked{background:var(--co);border-color:var(--co);box-shadow:var(--glow-soft)}
+.agree input[type=checkbox]:checked::after{transform:scale(1)}
+.agree input[type=checkbox]:focus-visible{outline:2px solid var(--co2);outline-offset:2px}
+.agree input.bad{border-color:#f87171}
+.agree a{color:var(--ink2);text-decoration:underline;text-decoration-color:var(--ln2);text-underline-offset:3px;transition:color .2s}
+.agree a:hover{color:var(--co3)}
+.err{min-height:20px;margin-top:12px;font-size:14px;color:#f87171}
+.okc{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(var(--c2),.5);background:rgba(var(--c1),.14);color:var(--co3);box-shadow:var(--glow-soft)}
+.okc svg{width:22px;height:22px}
+@media(max-width:860px){.apply{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="bewerben"><div class="in apply">
+ <div class="sh"><h2>Apply for your intro call</h2><p>It takes about <em class="gl">two minutes</em>. Scar reads every application and gets back to you to find a time to talk.</p></div>
+ <div class="form">
+  <p class="qn">Start here</p>
+  <h3 id="agt">What is your main goal?</h3>
+  <div class="opts" id="agoal" role="group" aria-labelledby="agt"><button type="button">Build muscle</button><button type="button">Lose fat</button><button type="button">Get stronger</button><button type="button">Get fitter</button></div>
+  <div class="navb"><p class="ahint">Next: your name, email and a short message.</p><a class="btn pri" id="ago" href="apply.html">Continue<svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+ </div>
+</div></section>
+</main>
+
+<style>
+footer{padding:72px var(--px) 40px;border-top:1px solid var(--ln)}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px}
+.fb b{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:750;font-stretch:118%;letter-spacing:-.01em}
+.fb p{margin-top:8px;font-size:15px;color:var(--mu)}
+.fl{display:flex;flex-wrap:wrap;gap:8px 28px}
+.fl a{color:var(--mu);text-decoration:none;font-weight:500;font-size:15px;transition:color .2s}.fl a:hover{color:var(--ink)}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:48px;padding-top:22px;border-top:1px solid var(--ln);font-size:13.5px;color:var(--mu2)}
+.fbot a{margin-left:24px;color:var(--mu);text-decoration:none;transition:color .2s}.fbot a:hover{color:var(--ink)}
+/* developer credit */
+.mbm::before{content:"·";margin:0 10px;color:var(--mu2)}
+.fbot .mbm a{margin-left:0;color:var(--co2);font-weight:650;text-shadow:0 0 10px rgba(var(--c3),.55),0 0 26px rgba(var(--c1),.6);transition:color .2s,text-shadow .3s}
+.fbot .mbm a:hover{color:var(--co3);text-shadow:0 0 10px rgba(var(--c3),.8),0 0 30px rgba(var(--c2),.75),0 0 60px rgba(var(--c1),.5)}
+/* reveal on scroll (kept last so it wins while it runs) */
+.rv{opacity:0;translate:0 26px;transition:opacity .9s var(--ease),translate .9s var(--ease);transition-delay:calc(var(--d,0)*80ms)}
+.rv.in{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<footer><div class="in">
+ <div class="ft"><div class="fb"><b>Scar Coaching</b><p>1:1 online coaching for strength and physique.</p></div><nav class="fl" id="fl" aria-label="Social media"></nav></div>
+ <div class="fbot"><span>© <span id="yr"></span> Scar Coaching<span class="mbm">Made by <a href="https://itsmadebymo.com" target="_blank" rel="noopener">Mo</a></span></span><span><a href="imprint.html">Imprint</a><a href="privacy.html">Privacy</a></span></div>
+</div></footer>
+
+<script>
+{
+// ================= Content: edit here =================
+// Transformations. Photos: put the image file next to this page and enter its file name under
+// vorher (before) / nachher (after), e.g. 'siv-before.jpg'. Without a photo, a silhouette is shown.
+// Replace the example texts with real numbers and stories. For clients, only with their written permission.
+const TF=[
+ {name:'Siv',art:'me',titel:'My own transformation',zeit:'Add timeframe',vorher:'',nachher:'siv-after.webp',
+  kurz:'One sentence on where I started and where I am today.',
+  werte:[['Body weight','– kg','– kg'],['Squat','– kg','– kg'],['Bench press','– kg','– kg']],
+  kapitel:[['The start','What did my training and everyday life look like at the start, and what bothered me?'],['The turning point','What changed, what was the biggest hurdle, and how did I get past it?'],['Today','Where am I now, and what would I tell my younger self?']],
+  zitat:'One sentence that sums up my transformation.'},
+ {name:'Client 1',art:'client',titel:'Transformation headline',zeit:'Add timeframe',vorher:'',nachher:'',
+  kurz:'A short quote from the client about their result.',
+  werte:[['Body weight','– kg','– kg'],['Waist','– cm','– cm']],
+  kapitel:[['Starting point','What goal and starting situation did they begin with?'],['The plan','How were training and nutrition set up, and what was hard?'],['Result','What changed, in numbers and in everyday life?']],
+  zitat:'A real quote from the client, used with their permission.'},
+ {name:'Client 2',art:'client',titel:'Transformation headline',zeit:'Add timeframe',vorher:'',nachher:'',
+  kurz:'A short quote from the client about their result.',
+  werte:[['Body weight','– kg','– kg'],['Deadlift','– kg','– kg']],
+  kapitel:[['Starting point','What goal and starting situation did they begin with?'],['The plan','How were training and nutrition set up, and what was hard?'],['Result','What changed, in numbers and in everyday life?']],
+  zitat:'A real quote from the client, used with their permission.'}];
+// Sponsors: add more partners here. url and code are optional.
+const SP=[{name:'Yunak',code:'SCAR',url:'https://yunak.shop/'}];
+// Code discount: anyone who ordered at your sponsor with your code can DM you and get a discount on coaching.
+// How big is it? e.g. '10%' or '€15'. Left empty, the page just says "a discount".
+const CODE_OFF='€15';
+// Where those DMs go: your Instagram DM link (ig.me/m/ + your handle) and your Discord.
+const DM_IG='https://ig.me/m/ssscarammm',DM_DC='https://discord.gg/kH8n5ZMksV';
+// Applications and discount claims (with the order screenshot attached) are emailed to this address
+// automatically, through FormSubmit.co (free, no account). The very first one sends a confirmation email
+// to this address: click "Activate Form" in it once. Left empty, people copy their answers and DM them instead.
+const INBOX='contact@itsmadebymo.com';
+const SOC=[['ig','Instagram','https://www.instagram.com/ssscarammm/'],['tt','TikTok','https://www.tiktok.com/@ssscarammm'],['yt','YouTube','https://www.youtube.com/@ssscarammm'],['dc','Discord','https://discord.gg/kH8n5ZMksV']];
+const PI=[['Training','A plan for your level, your equipment and your time, one that grows as you get stronger.',['Exercises, sets and weights','Adjusted when progress stalls','Technique feedback on video']],
+ ['Nutrition','Calories and protein that match your goal, with food you actually enjoy.',['Personal targets','Simple guidelines','No banned-food lists']],
+ ['Check-ins','Numbers, photos and feedback every week, so you see your progress and problems get caught early.',['Weekly feedback','Progress in numbers','Clear next steps']],
+ ['Community','Support, motivation and answers on Discord, with people working toward the same thing.',['Ask questions','Share your progress','Stay on track together']]];
+// About photo: the picture file next to this page. To change it, replace about.webp or put another file name here.
+const ABOUT_PHOTO='about.webp';
+// About facts: [number, label], e.g. ['5','years of training']. Facts without a number aren't shown,
+// and the row appears once at least two have one.
+const FACTS=[['','years of training'],['','people coached'],['Weekly','check-ins']];
+// Story video, the section right under the start screen. Best: put the video file next to this page and enter
+// its name in STORY_VIDEO, e.g. 'siv-story.mp4': it then plays right here on the page. While that is empty, the
+// play button opens STORY_LINK instead (Instagram doesn't let age-restricted posts be embedded on other sites).
+// Both empty: the section is hidden. STORY_POSTER is the picture shown before the video plays.
+const STORY_VIDEO='',STORY_LINK='https://www.instagram.com/p/DaXkIfUN9LK/',STORY_POSTER='siv-story.webp';
+const Q=[['Do I need a gym?','No. You can get a lot done at home with very little equipment. The plan is built around what you have.'],['How quickly will I see results?','Strength often goes up within the first few weeks. Visible changes to your body usually take 8 to 12 weeks of consistent training.'],['What do I get from the Discord community?','You can ask questions, share your progress and talk to others working through the same thing. That makes it much easier to stay on track.'],['What if I miss a week?','Nothing bad happens. The plan gets adjusted instead of just carrying on, so you can jump back in without feeling guilty.'],['How does the intro call work?','Fill out the application below and send it to Scar. In a short call you go through your goal and whether the coaching suits you. It is free and there is no obligation.'],['Are there any discounts?','Yes. If you ordered at Yunak with code SCAR, DM Scar a screenshot of your order and you get €15 off your coaching. Student discounts are coming soon too.'],['Is there an age limit?','The coaching is for adults 18 and over. If you have a medical condition, please check with your doctor first.']];
+// Sections in the left page tracker: [section id, label]
+const RAIL=[['top','Home'],['story','My story'],['fit','Fit check'],['leistungen','Coaching'],['transformationen','Results'],['ablauf','Getting started'],['rabatte','Discounts'],['ueber','About'],['faq','FAQ'],['bewerben','Apply']];
+// =======================================================
+
+const $=id=>document.getElementById(id),root=document.documentElement,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const queue=[],whenReady=f=>root.classList.contains('ready')?f():queue.push(f);
+
+// --- intro (set up first, so the page always opens) ---
+{const it=$('intro');
+ if(root.classList.contains('intro')&&it){let gone=false;
+  const open=()=>{if(gone)return;gone=true;it.classList.add('out');
+   setTimeout(()=>{root.classList.remove('intro');root.classList.add('ready');queue.splice(0).forEach(f=>{try{f()}catch(e){}})},250);
+   setTimeout(()=>it.remove(),1400)};
+  const start=()=>{if(gone||it.classList.contains('go'))return;it.classList.add('go');setTimeout(open,2000)};
+  // with the showcase password on (showcase-gate.js), the intro waits until the password is in
+  (window.scarGate||Promise.resolve()).then(()=>{(document.fonts?document.fonts.ready:Promise.resolve()).then(start);setTimeout(start,700);
+   it.addEventListener('click',open);addEventListener('keydown',open,{once:true})})}
+ else if(it)it.remove()}
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ext='target="_blank" rel="noopener"',pad=n=>String(n).padStart(2,'0');
+// Social icons: Instagram as its outline glyph; TikTok, YouTube and Discord as their filled brand marks.
+const ICO={ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>',
+ tt:'<path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>',
+ yt:'<path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>',
+ dc:'<path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>'};
+const ico=k=>k=='ig'?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO.ig}</svg>`:`<svg viewBox="${k=='tt'?'-3 -3 30 30':'-2 -2 28 28'}" fill="currentColor" aria-hidden="true">${ICO[k]}</svg>`;
+const AR='<svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+const UP='<svg class="up" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg>';
+const CPI='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="2"/><path d="M11 3.5V3a1.5 1.5 0 00-1.5-1.5H3A1.5 1.5 0 001.5 3v6.5A1.5 1.5 0 003 11h.5"/></svg>';
+
+$('yr').textContent=new Date().getFullYear();
+$('soc').innerHTML='<span>@ssscarammm</span>'+SOC.map(([k,n,u])=>`<a href="${u}" ${ext} aria-label="${n}" title="${n}">${ico(k)}</a>`).join('');
+$('fl').innerHTML=SOC.map(([,n,u])=>`<a href="${u}" ${ext}>${n}</a>`).join('');
+
+// --- copy helper ---
+const copy=(txt,done)=>{const fb=()=>{const x=document.createElement('textarea');x.value=txt;x.setAttribute('readonly','');x.style.cssText='position:fixed;top:0;opacity:0';(document.querySelector('dialog[open]')||document.body).appendChild(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();done(ok)};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(()=>done(true),fb);else fb()};
+
+// --- email: forms go to INBOX through FormSubmit.co; files go along as attachments ---
+const isMail=s=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+const sendMail=fields=>{const fd=new FormData();fd.append('_template','table');
+ Object.entries(fields).forEach(([k,v])=>{if(v!=null&&v!=='')fd.append(k,v)});
+ return fetch('https://formsubmit.co/ajax/'+INBOX,{method:'POST',headers:{Accept:'application/json'},body:fd})
+  .then(r=>r.json().catch(()=>({})).then(d=>{if(!r.ok||String(d.success)!=='true')throw new Error(d.message||'HTTP '+r.status);return d}))};
+
+// --- file picker for order screenshots: click or drop a file; shows name, size and a preview ---
+const MAXB=10*1024*1024; // FormSubmit takes up to 10 MB per message
+function picker(box){const inp=box.querySelector('input'),t=box.querySelector('b'),s=box.querySelector('small'),img=box.querySelector('img'),t0=t.textContent,s0=s.textContent;
+ const set=()=>{const f=inp.files[0];if(img.src)URL.revokeObjectURL(img.src);img.removeAttribute('src');box.classList.remove('has','pic','bad');t.textContent=t0;s.textContent=s0;
+  if(!f)return;
+  if(!/^image\/|pdf$/.test(f.type)||f.size>MAXB){inp.value='';s.textContent=f.size>MAXB?'That file is over 10 MB. Please pick a smaller one.':'Please pick an image or a PDF.';box.classList.add('bad');return}
+  box.classList.add('has');t.textContent=f.name;s.textContent=(f.size<1048576?Math.max(1,Math.round(f.size/1024))+' KB':(f.size/1048576).toFixed(1)+' MB')+' · click to change';
+  if(f.type.startsWith('image/')){img.src=URL.createObjectURL(f);box.classList.add('pic')}};
+ inp.addEventListener('change',set);
+ inp.addEventListener('dragenter',()=>box.classList.add('drag'));['dragleave','drop'].forEach(ev=>inp.addEventListener(ev,()=>box.classList.remove('drag')));
+ return{file:()=>inp.files[0]||null,reset:()=>{inp.value='';set()}}}
+
+// --- sponsors: click the name to visit, click the code to copy ---
+const codeBtn=c=>`<button type="button" class="spc" data-code="${esc(c)}" aria-label="Copy code ${esc(c)}"><span>${esc(c)}</span>${CPI}</button>`;
+$('spg').innerHTML=SP.map(s=>`<div class="spi">${s.url?`<a class="spn" href="${esc(s.url)}" ${ext} title="Visit ${esc(s.name)}">${esc(s.name)}${UP}</a>`:`<span class="spn">${esc(s.name)}</span>`}${s.code?codeBtn(s.code):''}</div>`).join('');
+
+// --- code discount: whoever shopped with your code claims a coaching discount ---
+// The popup emails the claim with the order screenshot to INBOX, or writes a DM they can paste instead.
+const PK=SP.find(s=>s.code);
+document.querySelectorAll('[data-dm=ig]').forEach(a=>a.href=DM_IG);
+document.querySelectorAll('[data-dm=dc]').forEach(a=>a.href=DM_DC);
+if(PK){
+ const off=CODE_OFF?CODE_OFF+' off':'',fill=(k,v)=>document.querySelectorAll(`[data-pk=${k}]`).forEach(e=>e.textContent=v);
+ fill('code',PK.code);fill('shop',PK.name);fill('off',off||'a discount on');fill('claim',off||'discount');
+ document.querySelectorAll('a[data-pk=shop]').forEach(a=>{if(PK.url)a.href=PK.url;else a.removeAttribute('href')});
+ $('pkcp').outerHTML=codeBtn(PK.code);
+ $('cig').insertAdjacentHTML('afterbegin',ico('ig'));$('cdc').insertAdjacentHTML('afterbegin',ico('dc'));
+ const cd=$('cdlg'),ord=$('ord'),cct=$('cct'),cup=picker($('cup')),num=()=>ord.value.trim().replace(/^#+\s*/,'');
+ const msg=()=>`Hey Scar! I ordered at ${PK.name} with your code ${PK.code} (order #${num()}) and I'm interested in coaching. Can I get the discount? Here's my order screenshot:`;
+ const say=(m,el)=>{$('cerr').textContent=m;if(el){el.classList.add('bad');el.focus()}};
+ [ord,cct,$('cagr')].forEach(el=>el.addEventListener(el.type=='checkbox'?'change':'input',()=>{el.classList.remove('bad');$('cerr').textContent=''}));
+ // by email: the claim and the screenshot go straight to INBOX
+ $('clf').onsubmit=e=>{e.preventDefault();$('cst').textContent='';const c=cct.value.trim(),f=cup.file();
+  if(!num())return say('Enter your order number.',ord);
+  if(!c)return say('Tell Scar where to reach you.',cct);
+  if(!f){$('cup').classList.add('bad');return say('Attach a screenshot of your order.')}
+  if(!$('cagr').checked)return say('Please tick the box so your claim can be sent.',$('cagr'));
+  if(!INBOX)return say('Sending by email isn’t set up yet. Please send it by DM below.');
+  const b=$('csend'),s=b.querySelector('span');b.disabled=true;s.textContent='Sending …';
+  sendMail({_subject:`Discount claim: order #${num()} (code ${PK.code})`,Type:'Code discount claim',Shop:PK.name,Code:PK.code,Discount:off||'yes','Order number':'#'+num(),Contact:c,email:isMail(c)?c:'','Privacy consent':'yes',attachment:f})
+   .then(()=>{$('cokp').textContent=`Scar checks your order and gets back to you at ${c}.`;$('clf').hidden=true;$('cok').hidden=false;$('clf').reset();cup.reset()})
+   .catch(err=>{console.warn('Claim not sent:',err.message);say('That didn’t go through. Try again, or send it by DM below.')})
+   .finally(()=>{b.disabled=false;s.textContent='Send claim'})};
+ // by DM: copy the message and open the chat (needs just the order number)
+ ['cig','cdc'].forEach(id=>$(id).addEventListener('click',e=>{if(!num()){e.preventDefault();say('Enter your order number first.',ord);return}copy(msg(),ok=>{if(ok)$('cst').textContent='Message copied. Paste it in the chat and send your screenshot.'})}));
+ $('claim').onclick=()=>{$('clf').hidden=false;$('cok').hidden=true;$('cerr').textContent='';$('cst').textContent='';cd.showModal();root.style.overflow='hidden';if(matchMedia('(pointer:fine)').matches)ord.focus()};
+ $('cdx').onclick=$('cclose').onclick=()=>cd.close();
+ cd.addEventListener('click',e=>{if(e.target===cd)cd.close()});
+ cd.addEventListener('close',()=>{root.style.overflow=''});
+}else document.querySelectorAll('.pkx').forEach(e=>e.remove());
+
+// code pills (hero and discount card): click to copy
+document.querySelectorAll('.spc').forEach(b=>{const t=b.querySelector('span'),code=b.dataset.code;
+ b.onclick=()=>copy(code,ok=>{t.textContent=ok?'Copied ✓':'Copy failed';b.classList.toggle('ok',ok);clearTimeout(b._t);b._t=setTimeout(()=>{t.textContent=code;b.classList.remove('ok')},1800)})});
+
+// --- hero name: letters rise in, then flex under the pointer ---
+const nm=$('name');let ci=0;
+nm.querySelectorAll('.ln').forEach(l=>{l.innerHTML=[...l.textContent].map(c=>`<span class="ch" aria-hidden="true" style="--i:${ci++}">${c}</span>`).join('')});
+const chs=[...nm.querySelectorAll('.ch')];let REST='125%';
+function fit(){REST=innerWidth<600?'100%':'125%';chs.forEach(c=>{c.style.transitionProperty='translate';c.style.setProperty('--w',REST)});nm.style.fontSize='100px';
+ const lines=[...nm.querySelectorAll('.ln')].map(l=>[...l.children].reduce((a,c)=>a+c.getBoundingClientRect().width,0));
+ nm.style.fontSize=Math.min(184,Math.floor(nm.clientWidth/Math.max(...lines)*100*.97))+'px';void nm.offsetWidth;chs.forEach(c=>c.style.transitionProperty='')}
+fit();
+whenReady(()=>setTimeout(()=>nm.classList.add('done'),2000));
+const hero=$('top');
+hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;
+ const hb=hero.getBoundingClientRect();hero.style.setProperty('--mx',((e.clientX-hb.left)/hb.width*100).toFixed(1)+'%');hero.style.setProperty('--my',((e.clientY-hb.top)/hb.height*100).toFixed(1)+'%');
+ if(RM||!root.classList.contains('ready'))return;
+ const R=parseFloat(nm.style.fontSize)*.85,rw=parseFloat(REST);
+ chs.forEach(c=>{const r=c.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=(e.clientY-(r.top+r.height/2))*1.3,k=Math.exp(-(dx*dx+dy*dy)/(2*R*R));c.style.setProperty('--w',(rw-(rw-62)*k).toFixed(1)+'%')})});
+['pointerleave','pointercancel'].forEach(t=>hero.addEventListener(t,()=>chs.forEach(c=>c.style.setProperty('--w',REST))));
+
+// --- four parts ---
+$('pil').innerHTML=PI.map(([t,d,l],i)=>`<div class="pi"><span class="pn">${pad(i+1)}</span><h3>${t}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+// --- transformations ---
+// silhouette, shown until a real photo is set
+const PH='<span class="phd"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><circle cx="50" cy="38" r="17"/><path d="M14 100c2-20 17-32 36-32s34 12 36 32z"/></svg></span>';
+const pic=(t,k)=>PH+(t[k]?`<img src="${esc(t[k])}" alt="${esc(t.name)} ${k=='nachher'?'after':'before'}">`:'');
+const ba=t=>`<div class="ba"><div class="l">${pic(t,'vorher')}</div><div class="l af">${pic(t,'nachher')}</div><span class="lb b">Before</span><span class="lb a">After</span><span class="hd"></span><input type="range" min="0" max="100" value="50" aria-label="Compare before and after: ${esc(t.name)}"></div>`;
+const bindBA=el=>{el.querySelectorAll('.ba input').forEach(inp=>{inp.oninput=()=>inp.parentElement.style.setProperty('--p',inp.value+'%');inp.onclick=e=>e.stopPropagation()});el.querySelectorAll('.ba img').forEach(im=>{const drop=()=>im.remove();im.onerror=drop;if(im.complete&&!im.naturalWidth)drop()})};
+$('tfg').innerHTML=TF.map((t,i)=>`<article class="tf${t.art=='me'?' me':''}">${ba(t)}<div class="tfb" data-i="${i}"><p class="tft">${esc(t.titel)}</p><q>${esc(t.kurz)}</q><div class="tfn"><span>${esc(t.name)}</span><button class="more" type="button">Read the story${AR}</button></div></div></article>`).join('');
+bindBA($('tfg'));
+const dlg=$('dlg');let cur=0;
+function story(i){cur=(i+TF.length)%TF.length;const t=TF[cur];
+ $('dba').innerHTML=ba(t);bindBA($('dba'));
+ $('dt').innerHTML=`<p class="tft" style="color:${t.art=='me'?'var(--co2)':'var(--mu)'}">${esc(t.titel)}</p><h3 id="dtt">${esc(t.name)}</h3><p class="mu">${esc(t.zeit)}</p>
+ <table class="vt"><tr><th></th><th>Before</th><th>After</th></tr>${t.werte.map(([l,a,b])=>`<tr><td>${esc(l)}</td><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</table>
+ <ol class="tl">${t.kapitel.map(([h,p],j)=>`<li style="--d:${j}"><b>${esc(h)}</b><span class="mu">${esc(p)}</span></li>`).join('')}</ol>
+ <blockquote>“${esc(t.zitat)}”</blockquote>
+ <div class="dact"><a class="btn pri" href="apply.html" id="dgo">I want this too${AR}</a><button class="btn" type="button" id="dnx">Next story</button></div>`;
+ $('dgo').onclick=e=>{if(!(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))dlg.close()}; // the apply window opens over the page$('dnx').onclick=()=>story(cur+1);
+ if(!dlg.open){dlg.showModal();root.style.overflow='hidden'}$('dt').scrollTop=0}
+$('tfg').querySelectorAll('.tfb').forEach(b=>b.onclick=()=>story(+b.dataset.i));
+$('dx').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{if(!document.querySelector('dialog[open]'))root.style.overflow=''});
+dlg.addEventListener('keydown',e=>{if(e.target.type=='range')return;if(e.key=='ArrowRight')story(cur+1);if(e.key=='ArrowLeft')story(cur-1)});
+
+// --- Apply, Imprint and Privacy open in an on-site window, like the stories (Ctrl/Cmd-click still opens a new tab) ---
+{const pd=$('pdlg'),pf=$('pfr'),pw=$('pgw'),NAMES={apply:'Apply',imprint:'Imprint',privacy:'Privacy policy'};let lt;
+ const openPage=h=>{const k=h.split('.')[0],url=new URL(h,location.href).href;let now='';try{now=pf.contentWindow.location.href}catch(e){now=pf.src}
+  pd.setAttribute('aria-label',NAMES[k]);pf.title=NAMES[k];
+  if(now!==url){pw.classList.remove('ld');pf.src=url;clearTimeout(lt);lt=setTimeout(()=>pw.classList.add('ld'),2500)}
+  if(!pd.open){pd.showModal();root.style.overflow='hidden'}};
+ pf.addEventListener('load',()=>{let d;try{d=pf.contentDocument}catch(e){}
+  // an old saved copy of the page (from before it knew about this window): load it fresh, once
+  if(d&&d.URL!='about:blank'&&!d.documentElement.classList.contains('emb')&&!pf._rl){pf._rl=1;pf.contentWindow.location.reload();return}
+  pf._rl=0;pw.classList.add('ld');fitH();try{new pf.contentWindow.ResizeObserver(fitH).observe(d.body)}catch(e){}});
+ // the window is as tall as the page inside it, at most 88% of the screen (then it scrolls inside)
+ function fitH(){try{const b=pf.contentDocument.body,edge=pw.offsetHeight-pw.clientHeight;pw.style.height=Math.min(Math.ceil(b.getBoundingClientRect().height)+edge,Math.round(innerHeight*.88))+'px'}catch(e){}}
+ addEventListener('resize',()=>{if(pd.open)fitH()});
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const h=a.getAttribute('href');if(!/^(apply|imprint|privacy)\.html([?#].*)?$/.test(h))return;e.preventDefault();openPage(h)});
+ $('pdx').onclick=()=>pd.close();
+ pd.addEventListener('click',e=>{if(e.target===pd)pd.close()});
+ pd.addEventListener('close',()=>{if(!document.querySelector('dialog[open]'))root.style.overflow=''});
+ addEventListener('message',e=>{if(e.data==='scar:close'&&e.source===pf.contentWindow)pd.close()})}
+
+// --- about photo: shows ABOUT_PHOTO once it loads, otherwise the silhouette ---
+if(ABOUT_PHOTO){const im=new Image();im.alt='Siv on a park bench at night';im.onload=()=>{$('pf').prepend(im);$('pf').classList.add('has')};im.src=ABOUT_PHOTO}
+// --- about facts ---
+{const F=FACTS.filter(([v])=>String(v).trim()),st=$('stats');st.hidden=F.length<2;
+ st.style.gridTemplateColumns=`repeat(${F.length},minmax(0,1fr))`;
+ st.innerHTML=F.map(([v,l])=>`<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}
+// --- story video: plays STORY_VIDEO on the page, or opens STORY_LINK; with neither, the section is hidden ---
+{const box=$('vbox'),pic=STORY_POSTER?`<img src="${esc(STORY_POSTER)}" alt="" loading="lazy">`:'',
+ PLAY='<span class="vbtn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.6-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg></span>';
+ if(STORY_VIDEO){box.innerHTML=`<button class="vplay" type="button" aria-label="Play the video: from anorexic to aesthetic">${pic}${PLAY}</button>`;
+  box.firstChild.onclick=()=>{const v=document.createElement('video');Object.assign(v,{src:STORY_VIDEO,controls:true,autoplay:true,playsInline:true});if(STORY_POSTER)v.poster=STORY_POSTER;
+   v.onloadedmetadata=()=>{if(v.videoWidth)box.style.aspectRatio=v.videoWidth+'/'+v.videoHeight};box.replaceChildren(v);v.play().catch(()=>{})}}
+ else if(STORY_LINK){box.innerHTML=`<a class="vplay" href="${esc(STORY_LINK)}" target="_blank" rel="noopener" aria-label="Watch the video on Instagram (opens in a new tab)">${pic}${PLAY}</a>`;$('vnote').textContent='Opens on Instagram.'}
+ else{$('story').hidden=true;document.querySelector('.cue').setAttribute('href','#fit')}}
+
+// --- FAQ ---
+$('faqs').innerHTML=Q.map(([q,a])=>`<details><summary>${q}<i aria-hidden="true"></i></summary><p>${a}</p></details>`).join('');
+
+// --- apply: pick a goal here; "Continue" opens the real application (apply.html) in the on-site window, goal already chosen ---
+{const go=$('ago'),bs=[...$('agoal').children];
+ bs.forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{const on=b.getAttribute('aria-pressed')!='true';
+  bs.forEach(x=>{x.classList.toggle('on',x===b&&on);x.setAttribute('aria-pressed',x===b&&on)});
+  go.setAttribute('href',on?'apply.html?goal='+encodeURIComponent(b.textContent):'apply.html')}})}
+
+// --- left page tracker + mobile progress bar ---
+const rt=$('rt'),rf=$('rf'),rn=$('rn'),prog=$('prog');
+const secs=RAIL.map(([id,label])=>({id,label,el:$(id)})).filter(s=>s.el&&!s.el.hidden);
+$('rtot').textContent=pad(secs.length);
+secs.forEach((s,i)=>{const a=document.createElement('a');a.className='rd';a.href='#'+s.id;a.setAttribute('aria-label',`${pad(i+1)} ${s.label}`);a.innerHTML=`<span>${s.label}</span>`;rt.appendChild(a);s.dot=a});
+let maxS=1,act=-1,flashT;
+function layoutRail(){maxS=Math.max(1,root.scrollHeight-innerHeight);const n=secs.length,g=.05;
+ const ys=secs.map((s,i)=>i?Math.min(1,Math.max(0,(s.el.offsetTop-innerHeight*.35)/maxS)):0);
+ for(let i=1;i<n;i++)ys[i]=Math.max(ys[i],ys[i-1]+g);
+ ys[n-1]=Math.min(ys[n-1],1);for(let i=n-2;i>=0;i--)ys[i]=Math.min(ys[i],ys[i+1]-g);
+ secs.forEach((s,i)=>{s.dot.style.top=(Math.max(0,ys[i])*100).toFixed(2)+'%'})}
+function onScroll(){const y=scrollY,p=Math.min(1,Math.max(0,y/maxS));rf.style.transform=`scaleY(${p})`;prog.style.transform=`scaleX(${p})`;
+ let a=0;secs.forEach((s,i)=>{if(y+innerHeight*.35>=s.el.offsetTop)a=i});if(y>=maxS-2)a=secs.length-1;
+ if(a===act)return;
+ secs.forEach((s,i)=>{s.dot.classList.toggle('on',i===a);s.dot.classList.toggle('past',i<a);s.dot.classList.remove('flash')});
+ if(act>=0){const d=secs[a].dot;d.classList.add('flash');clearTimeout(flashT);flashT=setTimeout(()=>d.classList.remove('flash'),1600)}
+ act=a;rn.textContent=pad(a+1);rn.classList.remove('sw');void rn.offsetWidth;rn.classList.add('sw')}
+const relayout=()=>{layoutRail();onScroll()};
+let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;onScroll()})},{passive:true});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();relayout()},120)});
+if('ResizeObserver' in window)new ResizeObserver(relayout).observe(document.body);
+addEventListener('load',relayout);
+if(document.fonts)document.fonts.ready.then(()=>{fit();relayout()});
+relayout();
+
+// --- reveal on scroll ---
+if(!RM&&'IntersectionObserver' in window){
+ const els=[...document.querySelectorAll('.stt,.vid,.sh,.fcol h3,.fcol li,.pi,.tf,.st,.pk,.sd,.pf,.abt,.faq details,.form,.tnote')],set=new Set(els);
+ els.forEach(el=>{const d=Math.min(6,[...el.parentElement.children].filter(x=>set.has(x)).indexOf(el));el._d=d;el.style.setProperty('--d',d);el.classList.add('rv')});
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;io.unobserve(el);el.classList.add('in');
+  setTimeout(()=>{el.classList.remove('rv','in');el.style.removeProperty('--d')},950+el._d*80)}),{rootMargin:'0px 0px -8% 0px',threshold:.06});
+ els.forEach(el=>io.observe(el));
+ const so=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('lit');so.unobserve(en.target)}}),{threshold:.35});
+ so.observe($('steps'));
+}else $('steps').classList.add('lit');
+}
+</script>
+</body>
+</html>
