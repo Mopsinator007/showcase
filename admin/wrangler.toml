@@ -6,7 +6,7 @@ compatibility_date = "2025-09-01"
 
 [[kv_namespaces]]
 binding = "REQUESTS"
-id = "REPLACE_WITH_KV_ID"   # printed by: npx wrangler kv namespace create REQUESTS
+id = "823770995a3345b6a3fedc57257aaf43"   # printed by: npx wrangler kv namespace create REQUESTS
 
 # the admin page is imported as text
 [[rules]]
@@ -16,6 +16,6 @@ fallthrough = true
 
 [vars]
 # websites that may send forms here (add the real domain when the site gets one)
-ALLOWED_ORIGINS = "https://mopsinator007.github.io,http://localhost:8765"
+ALLOWED_ORIGINS = "https://showcase.itsmadebymo.com,https://mopsinator007.github.io,http://localhost:8765"
 # delete requests automatically after this many days; 0 keeps them until you delete them
 RETENTION_DAYS = "0"
