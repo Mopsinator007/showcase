@@ -1,0 +1,9 @@
+/worker/
+node_modules/
+.wrangler/
+/.claude/
+/.git/
+/wrangler.toml
+/.assetsignore
+/.gitignore
+/README.md

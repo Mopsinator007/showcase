@@ -1,8 +1,8 @@
 // Shared by the pages: where forms are sent, and how.
-// API: the request list (Worker in worker/). Its address is also allowed in admin/index.html (connect-src).
+// API: the request list (worker/worker.js). The same Worker serves the site, so it is the site's own address.
 // INBOX: optional email heads-up through FormSubmit.co (free, no account; the first one needs a confirmation click).
 // Both empty: the forms tell people to send a DM instead.
-const API='https://showcase.moritz-kaemmer867.workers.dev';
+const API=location.hostname.endsWith('.github.io')||location.hostname==='localhost'?'':location.origin; // same address as the site: the Worker serves both
 const INBOX='';
 
 // Sends a form: saved in the request list first (screenshot included); the email, if INBOX is set, is only a heads-up.

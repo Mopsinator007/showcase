@@ -1,0 +1,20 @@
+# One Cloudflare Worker serves the whole site (static files) and the request API (/api/*).
+# Cloudflare builds this from GitHub on every push. The secret ADMIN_PASSWORD is set in the dashboard or with
+# `npx wrangler secret put ADMIN_PASSWORD` and survives deploys. Files in .assetsignore are not published.
+name = "showcase"
+main = "worker/worker.js"
+compatibility_date = "2025-09-01"
+
+[assets]
+directory = "./"
+run_worker_first = ["/api/*"]
+
+[[kv_namespaces]]
+binding = "REQUESTS"
+id = "823770995a3345b6a3fedc57257aaf43"
+
+[vars]
+# sites that may call the API from another address (the site itself needs no entry, it is same-origin)
+ALLOWED_ORIGINS = "https://showcase.itsmadebymo.com,http://localhost:8765"
+# delete requests automatically after this many days; 0 keeps them until you delete them
+RETENTION_DAYS = "0"
