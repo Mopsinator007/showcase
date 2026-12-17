@@ -1,6 +1,6 @@
 # Request list for ..... Coaching: a Cloudflare Worker with a KV store.
 # Deploy steps are in README.md. Nothing secret lives in this file (the password is a Worker secret).
-name = "template-requests"
+name = "showcase"
 main = "worker.js"
 routes = [{ pattern = "adminshowcase.itsmadebymo.com", custom_domain = true }]
 compatibility_date = "2025-09-01"
