@@ -2,14 +2,15 @@
 # Deploy steps are in README.md. Nothing secret lives in this file (the password is a Worker secret).
 name = "template-requests"
 main = "worker.js"
+routes = [{ pattern = "adminshowcase.itsmadebymo.com", custom_domain = true }]
 compatibility_date = "2025-09-01"
 
 [[kv_namespaces]]
 binding = "REQUESTS"
-id = "REPLACE_WITH_KV_ID"   # printed by: npx wrangler kv namespace create REQUESTS
+id = "823770995a3345b6a3fedc57257aaf43"   # printed by: npx wrangler kv namespace create REQUESTS
 
 [vars]
 # websites that may send forms here (add the real domain when the site gets one)
-ALLOWED_ORIGINS = "https://example.com"
+ALLOWED_ORIGINS = "https://showcase.itsmadebymo.com,http://localhost:8765"
 # delete requests automatically after this many days; 0 keeps them until you delete them
 RETENTION_DAYS = "0"
