@@ -6,7 +6,7 @@
 // imprint.html and privacy.html.
 // This keeps casual visitors out. It isn't real protection: the page files themselves stay public.
 (()=>{
-const HASH='71a5bdd6866e2',KEY='site-showcase';
+const HASH='132b4c285907c0',KEY='site-showcase';
 const hash=s=>{let a=0xdeadbeef,b=0x41c6ce57;
  for(let i=0,c;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
  a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);
