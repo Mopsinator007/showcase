@@ -696,7 +696,7 @@ document.querySelectorAll('.spc').forEach(b=>{const t=b.querySelector('span'),co
 
 // --- hero name: letters rise in, then flex under the pointer ---
 const nm=$('name');let ci=0;
-nm.querySelectorAll('.ln').forEach(l=>{l.innerHTML=[...l.textContent].map(c=>`<span class="ch" aria-hidden="true" style="--i:${ci++}">${c}</span>`).join('')});
+nm.querySelectorAll('.ln').forEach(l=>{l.innerHTML=/^\.+$/.test(l.textContent)?`<span class="ch ph" aria-hidden="true" style="--i:${ci++};width:2.4em;height:.56em;margin-bottom:.06em"></span>`:[...l.textContent].map(c=>`<span class="ch" aria-hidden="true" style="--i:${ci++}">${c}</span>`).join('')});
 const chs=[...nm.querySelectorAll('.ch')];let REST='125%';
 function fit(){REST=innerWidth<600?'100%':'125%';chs.forEach(c=>{c.style.transitionProperty='translate';c.style.setProperty('--w',REST)});nm.style.fontSize='100px';
  const lines=[...nm.querySelectorAll('.ln')].map(l=>[...l.children].reduce((a,c)=>a+c.getBoundingClientRect().width,0));

@@ -1,7 +1,7 @@
 // Every "....." in the page text becomes a small loading bar, so unfilled spots are easy to spot.
 (()=>{
 const css=document.createElement('style');
-css.textContent='.ph{display:inline-block;width:3.2em;height:.62em;border-radius:4px;vertical-align:baseline;background:linear-gradient(90deg,rgba(236,235,232,.1) 25%,rgba(236,235,232,.28) 50%,rgba(236,235,232,.1) 75%) 0 0/200% 100%;animation:ph 1.4s linear infinite}@keyframes ph{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.ph{animation:none}}';
+css.textContent='.ph{display:inline-block;width:3.2em;height:.62em;border-radius:4px;vertical-align:-.06em;background:linear-gradient(90deg,rgba(236,235,232,.1) 25%,rgba(236,235,232,.28) 50%,rgba(236,235,232,.1) 75%) 0 0/200% 100%;animation:ph 1.4s linear infinite}#soc span{white-space:nowrap}@keyframes ph{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.ph{animation:none}}';
 document.head.append(css);
 const SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|TITLE|NOSCRIPT)$/;
 const fix=n=>{
