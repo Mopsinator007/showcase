@@ -646,11 +646,11 @@ const isMail=s=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
 const sendMail=fields=>{const fd=new FormData();fd.append('_template','table');
  Object.entries(fields).forEach(([k,v])=>{if(v!=null&&v!=='')fd.append(k,v)});
  // give up after 20 s, so a hung send shows the error and the DM option instead of "Sending …" forever
- const post=(url,body)=>fetch(url,{method:'POST',headers:{Accept:'application/json'},body,signal:AbortSignal.timeout?.(20000)});
+ const post=(url,body,ms=20000)=>fetch(url,{method:'POST',headers:{Accept:'application/json'},body,signal:AbortSignal.timeout?.(ms)});
  const check=r=>r.json().catch(()=>({})).then(d=>{if(!r.ok||String(d.success??d.ok)!=='true')throw new Error(d.message||'HTTP '+r.status);return d});
  if(!API)return post('https://formsubmit.co/ajax/'+INBOX,fd).then(check);
  // with API set, the request is saved in the request list first; the email is only a heads-up (no file) and may fail quietly
- return post(API+'/api/submit',fd).then(check).then(d=>{const n=new FormData();n.append('_template','table');
+ return post(API+'/api/submit',fd,90000).then(check).then(d=>{const n=new FormData();n.append('_template','table');
   Object.entries(fields).forEach(([k,v])=>{if(k!=='attachment'&&v!=null&&v!=='')n.append(k,v)});post('https://formsubmit.co/ajax/'+INBOX,n).catch(()=>{});return d})};
 
 // --- file picker for order screenshots: click or drop a file; shows name, size and a preview ---
