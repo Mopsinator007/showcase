@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Privacy – Scar Coaching</title>
-<meta name="theme-color" content="#09090b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238c1d2f'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='800' fill='%23fff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#111110">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f6b45'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='800' fill='%23fff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.3.0/wdth.css">
 <!-- Showcase password (private preview). When the site goes live, delete this line and showcase-gate.js -->
 <script src="showcase-gate.js"></script>
@@ -19,47 +19,49 @@ if(window.self!==window.top){document.documentElement.classList.add('emb');const
 /* Scar Coaching — legal pages (imprint and privacy). Same look as the other pages. */
 :root{
  color-scheme:dark;
- --bg:#09090b;--ln:rgba(255,255,255,.08);--ln2:rgba(255,255,255,.14);
- --ink:#f4f3f7;--ink2:#cfcdd8;--mu:#97949f;--mu2:#6b6973;
- /* accent colour, now maroon (trial). To go back to violet, swap in the values from the comment below */
- --co:#8c1d2f;--coh:#a3263a;--co2:#d04a5a;--co3:#e25e6c;--c1:178,34,54;--c2:208,74,90;--c3:226,94,108;--sb:#3b1b22;
- /* violet: --co:#8b5cf6;--coh:#9a72ff;--co2:#a78bfa;--co3:#c4b5fd;--c1:139,92,246;--c2:167,139,250;--c3:196,181,253;--sb:#2c2540; */
- --ease:cubic-bezier(.2,.75,.2,1);--px:max(6vw,20px);
+ /* neutrals: graphite with a hint of warmth */
+ --deep:#0c0c0b;--bg:#111110;--card:#181817;--raised:#212120;
+ --ln:rgba(236,235,232,.08);--ln2:rgba(236,235,232,.14);
+ /* text: primary, secondary, muted */
+ --ink:#ecebe8;--mu:#a9a6a0;--mu2:#85827c;
+ /* accent (green): to change it, edit --co, --coh (hover) and --co2 (light tone) in each page */
+ --co:#1f6b45;--coh:#24794f;--co2:#6fcf97;
+ --bad:#e5484d;
+ --ease:cubic-bezier(.22,1,.36,1);
+ --px:max(6vw,24px);
  --ff:'Archivo Variable',Archivo,system-ui,-apple-system,'Segoe UI',sans-serif;
 }
-@media(min-width:900px){:root{--px:max(6vw,76px)}}
+@media(min-width:900px){:root{--px:max(6vw,80px)}}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--bg);scrollbar-color:var(--sb) var(--bg)}
+html{background:var(--bg);scrollbar-color:#2c2b29 var(--bg)}
 body{margin:0;min-height:100svh;display:flex;flex-direction:column;color:var(--ink);font:400 16.5px/1.7 var(--ff);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40% 45% at 15% 18%,rgba(var(--c1),.16),transparent 70%)}
-::selection{background:rgba(var(--c1),.4);color:#fff}
+::selection{background:color-mix(in srgb,var(--co) 60%,transparent);color:#fff}
 :focus-visible{outline:2px solid var(--co2);outline-offset:3px}
 .bar,.doc,.foot{width:100%;max-width:calc(820px + 2*var(--px));margin:0 auto;padding-left:var(--px);padding-right:var(--px)}
 .bar{padding-top:22px}
-.back{display:inline-flex;align-items:center;gap:10px;height:40px;color:var(--mu);text-decoration:none;font-weight:550;font-size:14.5px;transition:color .2s}
-.back svg{width:16px;height:16px;transition:transform .35s var(--ease)}
-.back:hover{color:var(--ink)}.back:hover svg{transform:translateX(-3px)}
+.back{display:inline-flex;align-items:center;gap:8px;height:40px;color:var(--mu);text-decoration:none;font-size:14px;transition:color .16s var(--ease)}
+.back svg{width:16px;height:16px;transition:transform .16s var(--ease)}
+.back:hover{color:var(--ink)}.back:hover svg{transform:translateX(-2px)}
 .doc{flex:1;padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(64px,8vw,110px)}
-.eyebrow{display:flex;align-items:center;gap:14px;margin:0;font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
-.eyebrow::before{content:"";width:30px;height:1px;background:var(--co2);filter:drop-shadow(0 0 4px rgba(var(--c3),.85)) drop-shadow(0 0 14px rgba(var(--c1),.7))}
-h1{margin:22px 0 0;font-size:clamp(38px,5vw,60px);font-weight:750;font-stretch:112%;line-height:1.02;letter-spacing:-.02em;text-shadow:0 0 14px rgba(var(--c3),.22),0 0 42px rgba(var(--c1),.28),0 0 100px rgba(var(--c1),.2)}
-h2{margin:44px 0 10px;font-size:20px;font-weight:700;font-stretch:108%;letter-spacing:-.005em}
-p,ul{margin:0 0 14px;color:var(--ink2)}
+.eyebrow{margin:0;font-size:14px;color:var(--mu)}
+h1{margin:16px 0 0;font-size:clamp(36px,5vw,56px);font-weight:500;font-stretch:112%;line-height:1.04;letter-spacing:-.02em}
+h2{margin:48px 0 12px;font-size:20px;font-weight:500;font-stretch:108%}
+p,ul{margin:0 0 16px;color:var(--mu)}
 .lede{margin-top:22px;font-size:18px}
 ul{padding-left:20px}
 li{margin-bottom:6px}
-a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(var(--c2),.6);text-underline-offset:3px;transition:color .2s}
-a:hover{color:var(--co3)}
-address{font-style:normal;color:var(--ink2);line-height:1.9}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--ln2);text-underline-offset:3px;transition:text-decoration-color .16s var(--ease)}
+a:hover{text-decoration-color:var(--ink)}
+address{font-style:normal;color:var(--mu);line-height:1.9}
 /* fill-in spots: replace every highlighted part with the real details */
-.fill{color:var(--co3);background:rgba(var(--c1),.12);border:1px dashed rgba(var(--c2),.5);border-radius:6px;padding:0 6px}
-.tpl{margin:28px 0 0;padding:14px 18px;border-radius:14px;border:1px dashed rgba(var(--c2),.45);background:rgba(var(--c1),.07);font-size:14.5px}
+.fill{color:var(--co2);background:var(--raised);border:1px dashed var(--ln2);border-radius:6px;padding:0 6px}
+.tpl{margin:32px 0 0;padding:16px;border-radius:12px;border:1px dashed var(--ln2);background:var(--card);font-size:14px}
 .upd{margin-top:44px;font-size:13.5px;color:var(--mu2)}
 .foot>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:22px 0 28px;border-top:1px solid var(--ln);font-size:13.5px;color:var(--mu2)}
 .foot a{margin-left:24px;color:var(--mu);text-decoration:none}.foot a:hover,.foot a[aria-current]{color:var(--ink)}
 .mbm::before{content:"·";margin:0 10px;color:var(--mu2)}
-.foot .mbm a{margin-left:0;color:var(--co2);font-weight:650;text-shadow:0 0 10px rgba(var(--c3),.55),0 0 26px rgba(var(--c1),.6);transition:color .2s,text-shadow .3s}
-.foot .mbm a:hover{color:var(--co3);text-shadow:0 0 10px rgba(var(--c3),.8),0 0 30px rgba(var(--c2),.75),0 0 60px rgba(var(--c1),.5)}
+.foot .mbm a{margin-left:0;color:var(--mu)}
+.foot .mbm a:hover{color:var(--ink)}
 /* inside the main page's on-site window: no header, footer or own background */
 .emb,.emb body{background:transparent}
 .emb body{min-height:0}

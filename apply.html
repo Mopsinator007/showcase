@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Apply – Scar Coaching</title>
 <meta name="description" content="Apply for Scar Coaching: send Scar an inquiry by email.">
-<meta name="theme-color" content="#09090b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238c1d2f'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='800' fill='%23fff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#111110">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f6b45'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='800' fill='%23fff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <!-- Link preview. Once the site is online, change share.jpg below to the full address, e.g. https://your-domain.com/share.jpg -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scar Coaching">
@@ -30,125 +30,124 @@ if(window.self!==window.top){document.documentElement.classList.add('emb');const
 /* Scar Coaching — apply page. Same look as the main page: near-black, one accent colour, Archivo. */
 :root{
  color-scheme:dark;
- --bg:#09090b;--card:#111114;--ln:rgba(255,255,255,.08);--ln2:rgba(255,255,255,.14);
- --ink:#f4f3f7;--ink2:#cfcdd8;--mu:#97949f;--mu2:#6b6973;
- /* accent colour, now maroon (trial). To go back to violet, swap in the values from the comment below */
- --co:#8c1d2f;--coh:#a3263a;--co2:#d04a5a;--co3:#e25e6c;--c1:178,34,54;--c2:208,74,90;--c3:226,94,108;--sb:#3b1b22;
- /* violet: --co:#8b5cf6;--coh:#9a72ff;--co2:#a78bfa;--co3:#c4b5fd;--c1:139,92,246;--c2:167,139,250;--c3:196,181,253;--sb:#2c2540; */
- /* dreamy glow: every accent glow on the page uses these, so tune them here */
- --glow-text:0 0 12px rgba(var(--c3),.45),0 0 34px rgba(var(--c2),.4),0 0 80px rgba(var(--c1),.32);
- --glow-btn:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(var(--c3),.1),0 10px 36px -10px rgba(var(--c1),.85),0 0 70px -12px rgba(var(--c2),.6);
- --glow-soft:0 0 18px -2px rgba(var(--c1),.5),0 0 44px -10px rgba(var(--c2),.5);
- --glow-line:drop-shadow(0 0 4px rgba(var(--c3),.85)) drop-shadow(0 0 14px rgba(var(--c1),.7));
- --ease:cubic-bezier(.2,.75,.2,1);--px:max(6vw,20px);
+ /* neutrals: graphite with a hint of warmth */
+ --deep:#0c0c0b;--bg:#111110;--card:#181817;--raised:#212120;
+ --ln:rgba(236,235,232,.08);--ln2:rgba(236,235,232,.14);
+ /* text: primary, secondary, muted */
+ --ink:#ecebe8;--mu:#a9a6a0;--mu2:#85827c;
+ /* accent (green): to change it, edit --co, --coh (hover) and --co2 (light tone) in each page */
+ --co:#1f6b45;--coh:#24794f;--co2:#6fcf97;
+ --bad:#e5484d;
+ --ease:cubic-bezier(.22,1,.36,1);
+ --px:max(6vw,24px);
  --ff:'Archivo Variable',Archivo,system-ui,-apple-system,'Segoe UI',sans-serif;
  --chk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ --crs:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 4.5l7 7M11.5 4.5l-7 7' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
 }
-@media(min-width:900px){:root{--px:max(6vw,76px)}}
+@media(min-width:900px){:root{--px:max(6vw,80px)}}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--bg);scrollbar-color:var(--sb) var(--bg)}
-body{margin:0;min-height:100svh;display:flex;flex-direction:column;color:var(--ink);font:400 16.5px/1.65 var(--ff);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40% 45% at 15% 18%,rgba(var(--c1),.2),transparent 70%),radial-gradient(65% 60% at 18% 22%,rgba(var(--c2),.05),transparent 72%),radial-gradient(36% 40% at 92% 92%,rgba(var(--c1),.1),transparent 70%)}
+html{background:var(--bg);scrollbar-color:#2c2b29 var(--bg)}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;color:var(--ink);font:400 16px/1.65 var(--ff);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
 h1,h3,p{margin:0}
-::selection{background:rgba(var(--c1),.4);color:#fff}
+::selection{background:color-mix(in srgb,var(--co) 60%,transparent);color:#fff}
 :focus-visible{outline:2px solid var(--co2);outline-offset:3px}
 .bar,.wrap,.foot{width:100%;max-width:calc(1200px + 2*var(--px));margin:0 auto;padding-left:var(--px);padding-right:var(--px)}
 .bar{padding-top:22px}
-.back{display:inline-flex;align-items:center;gap:10px;height:40px;color:var(--mu);text-decoration:none;font-weight:550;font-size:14.5px;transition:color .2s}
-.back svg{width:16px;height:16px;transition:transform .35s var(--ease)}
-.back:hover{color:var(--ink)}.back:hover svg{transform:translateX(-3px)}
+.back{display:inline-flex;align-items:center;gap:8px;height:40px;color:var(--mu);text-decoration:none;font-size:14px;transition:color .16s var(--ease)}
+.back svg{width:16px;height:16px;transition:transform .16s var(--ease)}
+.back:hover{color:var(--ink)}.back:hover svg{transform:translateX(-2px)}
 .wrap{flex:1;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,96px);align-items:start;padding-top:clamp(40px,7vw,96px);padding-bottom:clamp(64px,8vw,120px)}
-.eyebrow{display:flex;align-items:center;gap:14px;font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
-.eyebrow::before{content:"";width:30px;height:1px;background:var(--co2);filter:var(--glow-line)}
-h1{margin-top:24px;font-size:clamp(40px,5.2vw,70px);font-weight:750;font-stretch:112%;line-height:1;letter-spacing:-.02em;text-wrap:balance;text-shadow:0 0 14px rgba(var(--c3),.22),0 0 42px rgba(var(--c1),.28),0 0 100px rgba(var(--c1),.2)}
-h1 em{font-style:normal;color:var(--co2);text-shadow:var(--glow-text)}
-.lede{margin-top:22px;max-width:44ch;font-size:18px;color:var(--mu)}
-.facts{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--ln)}
-.facts li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:15px 0;border-bottom:1px solid var(--ln);font-size:15.5px;color:var(--ink2)}
+.eyebrow{font-size:14px;color:var(--mu)}
+h1{margin-top:16px;font-size:clamp(40px,5.2vw,64px);font-weight:500;font-stretch:112%;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+h1 em{font-style:normal}
+.lede{margin-top:24px;max-width:44ch;font-size:18px;color:var(--mu)}
+.facts{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--ln)}
+.facts li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:16px 0;border-bottom:1px solid var(--ln);font-size:15px;color:var(--ink)}
 .facts li::before{content:"";width:16px;height:16px;margin-top:4px;-webkit-mask:var(--chk) center/contain no-repeat;mask:var(--chk) center/contain no-repeat;background:var(--co2)}
-.dm{margin-top:28px;font-size:14.5px;color:var(--mu)}
-.dm a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--ln2);transition:color .2s,border-color .2s}
-.dm a:hover{color:var(--co3);border-color:var(--co2);text-shadow:0 0 12px rgba(var(--c2),.5)}
-.card{padding:clamp(24px,3vw,40px);border-radius:24px;border:1px solid var(--ln);background:rgba(17,17,20,.88)}
+.dm{margin-top:32px;font-size:14px;color:var(--mu)}
+.dm a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ln2);transition:border-color .16s var(--ease)}
+.dm a:hover{border-color:var(--ink)}
+.card{padding:clamp(24px,3vw,40px);border-radius:16px;border:1px solid var(--ln);background:var(--card)}
 #f{display:grid;gap:22px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-label,.lbl{display:grid;gap:8px;font-weight:500;font-size:15px;color:var(--ink2)}
+label,.lbl{display:grid;gap:8px;font-weight:500;font-size:15px;color:var(--ink)}
 label small{font-weight:400;color:var(--mu2)}
-input,textarea{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--ln2);background:var(--bg);color:var(--ink);font:16px var(--ff);transition:border-color .2s,box-shadow .25s}
+input,textarea{width:100%;padding:12px 16px;border-radius:10px;border:1px solid var(--ln2);background:var(--deep);color:var(--ink);font:16px var(--ff);transition:border-color .16s var(--ease),box-shadow .16s var(--ease)}
 input::placeholder,textarea::placeholder{color:var(--mu2)}
-input:focus,textarea:focus{outline:0;border-color:var(--co2);box-shadow:0 0 0 3px rgba(var(--c1),.14),0 0 26px -6px rgba(var(--c1),.6)}
-input.bad,textarea.bad{border-color:#f87171}
+input:focus,textarea:focus{outline:0;border-color:var(--co2);box-shadow:0 0 0 3px color-mix(in srgb,var(--co2) 18%,transparent)}
+input.bad,textarea.bad{border-color:var(--bad)}
 textarea{resize:vertical;min-height:132px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts button{height:42px;padding:0 17px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--ink2);font:500 15px var(--ff);cursor:pointer;transition:border-color .2s,background .2s,color .2s,box-shadow .25s}
-.opts button:hover{border-color:rgba(255,255,255,.32);color:var(--ink)}
-.opts button.on{border-color:var(--co2);background:rgba(var(--c1),.14);color:#fff;box-shadow:var(--glow-soft)}
-.soon{display:inline-flex;align-items:center;height:22px;padding:0 9px;margin-left:8px;border-radius:999px;border:1px solid rgba(var(--c2),.35);background:rgba(var(--c1),.12);color:var(--co3);font-size:10.5px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;line-height:1;vertical-align:middle;box-shadow:var(--glow-soft);text-shadow:0 0 10px rgba(var(--c3),.55)}
+.opts button{height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--ln2);background:transparent;color:var(--mu);font:500 15px var(--ff);cursor:pointer;transition:border-color .16s var(--ease),background-color .16s var(--ease),color .16s var(--ease)}
+.opts button:hover{border-color:rgba(236,235,232,.3);color:var(--ink)}
+.opts button.on{border-color:var(--co2);background:color-mix(in srgb,var(--co) 30%,transparent);color:var(--ink)}
+.soon{margin-left:8px;font-size:13px;font-weight:400;color:var(--mu2)}
 /* file picker for the order screenshot: click or drop a file */
-.up{position:relative;display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(var(--c2),.4);background:rgba(var(--c1),.05);transition:border-color .2s,background .2s,box-shadow .25s}
+.up{position:relative;display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;border:1px dashed var(--ln2);background:var(--deep);transition:border-color .16s var(--ease),background-color .16s var(--ease)}
 .up[hidden]{display:none}
-.up:hover,.up.drag{border-color:var(--co2);background:rgba(var(--c1),.11);box-shadow:0 0 32px -8px rgba(var(--c1),.5)}
+.up:hover,.up.drag{border-color:rgba(236,235,232,.3);background:var(--raised)}
 .up:focus-within{outline:2px solid var(--co2);outline-offset:2px}
-.up.has{border-style:solid;border-color:rgba(var(--c2),.55);box-shadow:0 0 26px -10px rgba(var(--c1),.55)}
-.up.bad{border-color:#f87171}.up.bad small{color:#f87171}
+.up.has{border-style:solid}
+.up.bad{border-color:var(--bad)}.up.bad small{color:var(--bad)}
 .up input[type=file]{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
-.upi{flex:none;width:46px;height:46px;border-radius:10px;display:grid;place-items:center;overflow:hidden;background:var(--bg);border:1px solid var(--ln2);color:var(--co2)}
-.upi svg{width:20px;height:20px}
+.upi{flex:none;width:48px;height:48px;border-radius:8px;display:grid;place-items:center;overflow:hidden;background:var(--raised);border:1px solid var(--ln);color:var(--mu)}
+.upi svg{width:18px;height:18px}
 .upi img{display:none;width:100%;height:100%;object-fit:cover}
 .up.pic .upi svg{display:none}.up.pic .upi img{display:block}
 .upt{min-width:0}
-.upt b{display:block;font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upt b{display:block;font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .upt small{display:block;margin-top:2px;font-size:13px;color:var(--mu2)}
 /* consent checkbox */
-label.agree{display:flex;align-items:flex-start;gap:11px;font-size:14px;font-weight:400;line-height:1.5;color:var(--mu);cursor:pointer}
-.agree input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:1px 0 0;padding:0;border-radius:6px;border:1px solid var(--ln2);background:var(--bg);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .25s}
+label.agree{display:flex;align-items:flex-start;gap:12px;font-size:14px;font-weight:400;line-height:1.5;color:var(--mu);cursor:pointer}
+.agree input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:0;padding:0;border-radius:6px;border:1px solid var(--ln2);background:var(--deep);display:grid;place-items:center;cursor:pointer;transition:border-color .16s var(--ease),background-color .16s var(--ease)}
 .agree input[type=checkbox]::after{content:"";width:12px;height:12px;-webkit-mask:var(--chk) center/contain no-repeat;mask:var(--chk) center/contain no-repeat;background:#fff;transform:scale(0);transition:transform .2s var(--ease)}
-.agree input[type=checkbox]:checked{background:var(--co);border-color:var(--co);box-shadow:var(--glow-soft)}
+.agree input[type=checkbox]:checked{background:var(--co);border-color:var(--co)}
 .agree input[type=checkbox]:checked::after{transform:scale(1)}
 .agree input[type=checkbox]:focus-visible{outline:2px solid var(--co2);outline-offset:2px}
-.agree input.bad{border-color:#f87171}
-.agree a{color:var(--ink2);text-decoration:underline;text-decoration-color:var(--ln2);text-underline-offset:3px;transition:color .2s}
-.agree a:hover{color:var(--co3)}
-.err{min-height:20px;margin:-8px 0 -6px;font-size:14px;color:#f87171}
+.agree input.bad{border-color:var(--bad)}
+.agree a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--ln2);text-underline-offset:3px;transition:text-decoration-color .16s var(--ease)}
+.agree a:hover{text-decoration-color:var(--ink)}
+.err{min-height:20px;margin:-8px 0 -6px;font-size:14px;color:var(--bad)}
 .send{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
 .hint{font-size:13.5px;color:var(--mu2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;border:1px solid var(--ln2);background:transparent;color:var(--ink);font:600 15.5px/1 var(--ff);font-stretch:104%;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .25s,border-color .25s,color .25s,box-shadow .35s}
-.btn:hover{border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.04)}
-.btn.pri{background:var(--co);border-color:var(--co);color:#fff;box-shadow:var(--glow-btn)}
-.btn.pri:hover{background:var(--coh);border-color:var(--coh);box-shadow:var(--glow-btn),0 0 100px -8px rgba(var(--c1),.6)}
-.btn .ar{width:16px;height:16px;transition:transform .35s var(--ease)}
-.btn:hover .ar{transform:translateX(3px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--ln2);background:var(--raised);color:var(--ink);font:500 15px/1 var(--ff);font-stretch:104%;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .16s var(--ease),border-color .16s var(--ease),transform .12s var(--ease)}
+.btn:hover{background:#2a2a28;border-color:rgba(236,235,232,.2)}
+.btn.pri{background:var(--co);border-color:var(--co);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.btn.pri:hover{background:var(--coh);border-color:var(--coh)}
+.btn:active{transform:scale(.98)}
+.btn .ar{width:16px;height:16px;transition:transform .16s var(--ease)}
+.btn:hover .ar{transform:translateX(2px)}
 .btn:disabled{opacity:.6;cursor:progress}
 .done{display:none;gap:16px}.done.on{display:grid;animation:fx .6s var(--ease) both}
-.okc{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(var(--c2),.5);background:rgba(var(--c1),.14);color:var(--co3);box-shadow:var(--glow-soft)}
+.okc{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ln2);background:var(--raised);color:var(--co2)}
 .okc svg{width:22px;height:22px}
-.done h3{font-size:24px;font-weight:750;font-stretch:108%;letter-spacing:-.01em}
+.done h3{font-size:24px;font-weight:500;font-stretch:108%}
 .mu{color:var(--mu)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .foot>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:22px 0 28px;border-top:1px solid var(--ln);font-size:13.5px;color:var(--mu2)}
 .foot a{margin-left:24px;color:var(--mu);text-decoration:none;transition:color .2s}.foot a:hover{color:var(--ink)}
 .mbm::before{content:"·";margin:0 10px;color:var(--mu2)}
-.foot .mbm a{margin-left:0;color:var(--co2);font-weight:650;text-shadow:0 0 10px rgba(var(--c3),.55),0 0 26px rgba(var(--c1),.6);transition:color .2s,text-shadow .3s}
-.foot .mbm a:hover{color:var(--co3);text-shadow:0 0 10px rgba(var(--c3),.8),0 0 30px rgba(var(--c2),.75),0 0 60px rgba(var(--c1),.5)}
+.foot .mbm a{margin-left:0;color:var(--mu)}
+.foot .mbm a:hover{color:var(--ink)}
 /* inside the main page's on-site window: no header, footer or own background */
 .emb,.emb body{background:transparent}
 .emb body{min-height:0}
 .emb .bar,.emb .foot{display:none}
 .emb .wrap{padding-top:64px;padding-bottom:48px}
-.fx{animation:fx .9s var(--ease) both;animation-delay:calc(var(--d,0)*90ms + .05s)}
-@keyframes fx{from{opacity:0;translate:0 22px}}
+.fx{animation:fx .4s var(--ease) both;animation-delay:calc(var(--d,0)*50ms)}
+@keyframes fx{from{opacity:0;translate:0 8px}}
 @media(max-width:860px){.wrap{grid-template-columns:1fr}}
 @media(max-width:560px){.row{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="bar"><a class="back" href="./"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>Scar Coaching</a></header>
+<header class="bar"><a class="back" href="./"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>Scar Coaching</a></header>
 
 <main class="wrap">
  <div>
   <p class="eyebrow fx" style="--d:0">Apply by email</p>
-  <h1 class="fx" style="--d:1">Send Scar an <em>inquiry</em></h1>
+  <h1 class="fx" style="--d:1">Send Scar an inquiry</h1>
   <p class="lede fx" style="--d:2">Tell Scar a little about you and your goal. Your inquiry goes out by email, and Scar replies to the address you give.</p>
   <ul class="facts fx" style="--d:3"><li>A free intro call, with no obligation</li><li>Used code SCAR at Yunak? Get €15 off</li><li>Student discounts are coming soon</li><li>Scar answers you by email</li></ul>
   <p class="dm fx" style="--d:4">Prefer a DM? Message Scar on <a href="https://ig.me/m/ssscarammm" target="_blank" rel="noopener">Instagram</a> or <a href="https://discord.gg/kH8n5ZMksV" target="_blank" rel="noopener">Discord</a>.</p>
@@ -160,15 +159,15 @@ label.agree{display:flex;align-items:flex-start;gap:11px;font-size:14px;font-wei
    <label><span>Instagram or Discord <small>(optional)</small></span><input id="h" placeholder="@yourname"></label>
    <div class="lbl"><span id="l-goal">Main goal</span><div class="opts" data-k="goal" role="group" aria-labelledby="l-goal"><button type="button">Build muscle</button><button type="button">Lose fat</button><button type="button">Get stronger</button><button type="button">Get fitter</button></div></div>
    <div class="row"><div class="lbl"><span id="l-code">Used code SCAR at Yunak?</span><div class="opts" data-k="code" role="group" aria-labelledby="l-code"><button type="button">Yes, I used it</button></div></div><div class="lbl"><span id="l-stu">Student? <span class="soon">Discount soon</span></span><div class="opts" data-k="student" role="group" aria-labelledby="l-stu"><button type="button">I’m a student</button></div></div></div>
-   <div class="up" id="cup" hidden><input type="file" id="shot" accept="image/*,application/pdf" aria-label="Order screenshot"><span class="upi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg><img alt=""></span><span class="upt"><b>Attach your Yunak order screenshot</b><small>For your €15 off · image or PDF, max 10 MB</small></span></div>
+   <div class="up" id="cup" hidden><input type="file" id="shot" accept="image/*,application/pdf" aria-label="Order screenshot"><span class="upi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg><img alt=""></span><span class="upt"><b>Attach your Yunak order screenshot</b><small>For your €15 off · image or PDF, max 10 MB</small></span></div>
    <label>Your message<textarea id="m" rows="5" placeholder="Where are you now, what do you want to reach, and how often can you train?"></textarea></label>
    <label class="agree"><input type="checkbox" id="agr"><span>I agree that my details are sent by email so Scar can reply. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></span></label>
    <p class="err" id="err" aria-live="polite"></p>
-   <div class="send"><button type="submit" class="btn pri" id="go"><span>Send inquiry</span><svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><p class="hint" id="hint">Goes straight to Scar’s inbox.</p></div>
+   <div class="send"><button type="submit" class="btn pri" id="go"><span>Send inquiry</span><svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><p class="hint" id="hint">Sent straight by email.</p></div>
   </form>
 
   <div class="done" id="sent" aria-live="polite">
-   <div class="okc" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></div>
+   <div class="okc" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></div>
    <h3>Inquiry sent</h3><p class="mu" id="sentp">Thanks! Scar will reply to you by email.</p>
    <div class="acts"><a class="btn" href="./">Back to Scar Coaching</a></div>
   </div>
@@ -190,6 +189,8 @@ label.agree{display:flex;align-items:flex-start;gap:11px;font-size:14px;font-wei
 // Inquiries (with the order screenshot, if attached) are emailed to this address automatically,
 // through FormSubmit.co (free, no account). The very first inquiry sends a confirmation email
 // to this address: click "Activate Form" in it once.
+// Showcase: this is Mo's inbox. Before launch, put Scar's address here and in index.html.
+// The discount (code SCAR at Yunak, €15 off) is written into the text above: change it there too.
 const INBOX='contact@itsmadebymo.com';
 // ============================================
 
@@ -225,7 +226,8 @@ const show=id=>{$('f').style.display='none';$(id).classList.add('on')};
 // sends the inquiry to INBOX through FormSubmit (files go along as attachments)
 const sendMail=fields=>{const fd=new FormData();fd.append('_template','table');
  Object.entries(fields).forEach(([k,v])=>{if(v!=null&&v!=='')fd.append(k,v)});
- return fetch('https://formsubmit.co/ajax/'+INBOX,{method:'POST',headers:{Accept:'application/json'},body:fd})
+ // give up after 20 s, so a hung send falls back to the email app instead of "Sending …" forever
+ return fetch('https://formsubmit.co/ajax/'+INBOX,{method:'POST',headers:{Accept:'application/json'},body:fd,signal:AbortSignal.timeout?.(20000)})
   .then(r=>r.json().catch(()=>({})).then(d=>{if(!r.ok||String(d.success)!=='true')throw new Error(d.message||'HTTP '+r.status);return d}))};
 // backup if sending fails: opens the visitor's email app with the inquiry filled in
 const viaMail=subject=>{const url=`mailto:${INBOX}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text.replace(/\n/g,'\r\n'))}`;
@@ -239,7 +241,7 @@ $('f').onsubmit=e=>{e.preventDefault();
  if(bad){$(bad[0]).classList.add('bad');$(bad[0]).focus();$('err').textContent=bad[1];return}
  $('err').textContent='';
  const subject=`Coaching inquiry from ${n}`;
- text=`Hi Scar,\n\n${m}\n\n---\nName: ${n}\nEmail: ${em}\nInstagram/Discord: ${val('h')||'–'}\nMain goal: ${S.goal||'–'}\nStudent: ${S.student?'yes':'no'}\nUsed code SCAR at Yunak: ${S.code?'yes (order screenshot attached)':'no'}`;
+ text=`Hi Scar,\n\n${m}\n\n---\nName: ${n}\nEmail: ${em}\nInstagram/Discord: ${val('h')||'–'}\nMain goal: ${S.goal||'–'}\nStudent: ${S.student?'yes':'no'}\nUsed code SCAR at Yunak: ${S.code?'yes':'no'}`;
  if(!INBOX){$('err').textContent='Sending isn’t set up yet. Please message Scar on Instagram or Discord for now.';return}
  const go=$('go'),lbl=go.querySelector('span');go.disabled=true;lbl.textContent='Sending …';
  sendMail({_subject:subject,Type:'Inquiry',Name:n,email:em,'Instagram/Discord':val('h'),'Main goal':S.goal,Student:S.student?'yes':'no','Used code SCAR at Yunak':S.code?'yes':'no',Message:m,'Privacy consent':'yes',attachment:file})
