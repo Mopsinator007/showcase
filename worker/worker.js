@@ -1,4 +1,4 @@
-// Scar Coaching: request list.
+// ..... Coaching: request list.
 //  POST /api/submit            public, from the website's forms (inquiries and discount claims)
 //  GET  /                      the password-protected list page (admin.html)
 //  POST /api/login             password in, session token out
@@ -18,7 +18,7 @@ const FILE_OK = /^(image\/(png|jpe?g|webp|gif|heic|heif)|application\/pdf)$/;
 const MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // ---- sessions: a signed token that lasts 12 hours and dies when the password changes ----
-const hmacKey = async env => crypto.subtle.importKey('raw', await sha('scar-session:' + env.ADMIN_PASSWORD), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
+const hmacKey = async env => crypto.subtle.importKey('raw', await sha('site-session:' + env.ADMIN_PASSWORD), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
 async function mint(env) {
   const p = b64u(enc.encode(JSON.stringify({ exp: Date.now() + 12 * 3600e3 })));
   return p + '.' + b64u(await crypto.subtle.sign('HMAC', await hmacKey(env), enc.encode(p)));
@@ -71,7 +71,7 @@ async function submit(req, env) {
     contact,
     goal: s('Main goal', 60),
     student: s('Student') === 'yes',
-    usedCode: s('Used code SCAR at Yunak') === 'yes' || type === 'claim',
+    usedCode: s('Used code ..... at .....') === 'yes' || type === 'claim',
     shop: s('Shop', 60), code: s('Code', 60), discount: s('Discount', 60),
     order: s('Order number', 60).replace(/^#+\s*/, ''),
     message: s('Message', 5000),

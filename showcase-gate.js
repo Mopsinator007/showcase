@@ -1,24 +1,24 @@
 // Showcase password: while the site is a private preview, each page asks for the password once per browser.
 // Only a fingerprint of the password is stored here (HASH), not the password itself.
-// To change it: open the site, press F12, type scarHash('your new password') in the Console, and paste
+// To change it: open the site, press F12, type siteHash('your new password') in the Console, and paste
 // the result into HASH below.
 // When the site goes live: delete this file and the line that loads it in index.html, apply.html,
 // imprint.html and privacy.html.
 // This keeps casual visitors out. It isn't real protection: the page files themselves stay public.
 (()=>{
-const HASH='71a5bdd6866e2',KEY='scar-showcase';
+const HASH='71a5bdd6866e2',KEY='site-showcase';
 const hash=s=>{let a=0xdeadbeef,b=0x41c6ce57;
  for(let i=0,c;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
  a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);
  b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);
  return(4294967296*(2097151&b)+(a>>>0)).toString(16)};
-window.scarHash=hash;
+window.siteHash=hash;
 
 // inside the main page's on-site window, or already unlocked in this browser: no password needed
 let open=false;try{open=window.self!==window.top&&window.top.location.origin===location.origin}catch(e){} // another site's frame throws
 try{open=open||localStorage.getItem(KEY)===HASH}catch(e){}
-if(open){window.scarGate=Promise.resolve();return}
-let done;window.scarGate=new Promise(r=>done=r); // the main page's start animation waits for this
+if(open){window.siteGate=Promise.resolve();return}
+let done;window.siteGate=new Promise(r=>done=r); // the main page's start animation waits for this
 const root=document.documentElement;root.classList.add('sg-on');
 // search engines: don't list the preview
 document.head.append(Object.assign(document.createElement('meta'),{name:'robots',content:'noindex'}));
@@ -54,7 +54,7 @@ document.head.append(st);
 
 const mount=()=>{const g=document.createElement('div');g.className='sg';
  g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');g.setAttribute('aria-labelledby','sg-t');
- g.innerHTML=`<form class="sg-c" novalidate><p class="sg-e">Showcase</p><p class="sg-t" id="sg-t">Scar Coaching</p>
+ g.innerHTML=`<form class="sg-c" novalidate><p class="sg-e">Showcase</p><p class="sg-t" id="sg-t">..... Coaching</p>
  <p class="sg-p">This site is a private preview. Enter the password to see it.</p>
  <input class="sg-i" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password">
  <p class="sg-x" aria-live="polite"></p>

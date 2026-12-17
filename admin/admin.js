@@ -1,4 +1,4 @@
-const API='https://adminshowcase.itsmadebymo.com';
+const API='https://worker.example.com';
 const $=s=>document.querySelector(s);
 const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n==='class')e.className=v;else if(n==='text')e.textContent=v;else if(n.startsWith('on'))e.addEventListener(n.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(n,v===true?'':v)}k.flat().forEach(c=>c!=null&&e.append(c));return e};
 let TOKEN=sessionStorage.getItem('t')||'',DATA=[],FILTER={type:'all',status:'all'},SORT={k:'createdAt',d:-1},OPEN=null,timer;
@@ -56,7 +56,7 @@ function render(){
    el('td',{},r.handle?el('span',{class:'h'},igOk(r.handle)?el('a',{href:'https://www.instagram.com/'+r.handle.replace(/^@/,'')+'/',target:'_blank',rel:'noopener noreferrer',text:r.handle}):el('span',{text:r.handle}),el('button',{class:'mini',type:'button',text:'Copy',onclick:()=>copy(r.handle,'Handle')})):'–'),
    el('td',{text:r.goal||'–'}),
    el('td',{text:r.order?'#'+r.order:'–'}),
-   el('td',{},el('span',{class:'flags'},r.student?el('span',{class:'tag',text:'Student'}):null,r.type==='inquiry'&&r.usedCode?el('span',{class:'tag claim',text:'Code SCAR'}):null)),
+   el('td',{},el('span',{class:'flags'},r.student?el('span',{class:'tag',text:'Student'}):null,r.type==='inquiry'&&r.usedCode?el('span',{class:'tag claim',text:'Code .....'}):null)),
    el('td',{},statusSel(r)),
    el('td',{},el('div',{class:'msg',text:r.message||'–'})),
    el('td',{text:r.file?'Yes':'–'}));
