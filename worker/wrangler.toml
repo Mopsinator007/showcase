@@ -2,7 +2,8 @@
 # Deploy steps are in README.md. Nothing secret lives in this file (the password is a Worker secret).
 name = "showcase"
 main = "worker.js"
-routes = [{ pattern = "adminshowcase.itsmadebymo.com", custom_domain = true }]
+workers_dev = true
+# the custom domain adminshowcase.itsmadebymo.com stays attached in the dashboard
 compatibility_date = "2025-09-01"
 
 [[kv_namespaces]]

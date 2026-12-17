@@ -1,4 +1,4 @@
-const API='https://adminshowcase.itsmadebymo.com';
+const API='https://showcase.moritz-kaemmer867.workers.dev';
 const $=s=>document.querySelector(s);
 const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n==='class')e.className=v;else if(n==='text')e.textContent=v;else if(n.startsWith('on'))e.addEventListener(n.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(n,v===true?'':v)}k.flat().forEach(c=>c!=null&&e.append(c));return e};
 let TOKEN=sessionStorage.getItem('t')||'',DATA=[],FILTER={type:'all',status:'all'},SORT={k:'createdAt',d:-1},OPEN=null,timer;
