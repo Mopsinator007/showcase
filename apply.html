@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.3.0/wdth.css">
 <!-- Showcase password (private preview). When the site goes live, delete this line and showcase-gate.js -->
 <script src="showcase-gate.js"></script>
+<script src="placeholders.js" defer></script>
 <script>
 // Inside the main page's on-site window: hide this page's own header and footer; the back links and Esc close the window.
 if(window.self!==window.top){document.documentElement.classList.add('emb');const c=()=>parent.postMessage('site:close','*');
@@ -194,7 +195,7 @@ label.agree{display:flex;align-items:flex-start;gap:12px;font-size:14px;font-wei
 const INBOX='';
 // Request list: the address of the Worker in admin/ (see admin/README.md), e.g. 'https://template-requests.your-name.workers.dev'.
 // While empty, forms go to INBOX by email only, as before.
-const API='';
+const API='https://adminshowcase.itsmadebymo.com';
 // ============================================
 
 const $=id=>document.getElementById(id),val=id=>$(id).value.trim();
@@ -235,7 +236,7 @@ const sendMail=fields=>{const fd=new FormData();fd.append('_template','table');
  if(!API)return post('https://formsubmit.co/ajax/'+INBOX,fd).then(check);
  // with API set, the request is saved in the request list first; the email is only a heads-up (no file) and may fail quietly
  return post(API+'/api/submit',fd,90000).then(check).then(d=>{const n=new FormData();n.append('_template','table');
-  Object.entries(fields).forEach(([k,v])=>{if(k!=='attachment'&&v!=null&&v!=='')n.append(k,v)});post('https://formsubmit.co/ajax/'+INBOX,n).catch(()=>{});return d})};
+  Object.entries(fields).forEach(([k,v])=>{if(k!=='attachment'&&v!=null&&v!=='')n.append(k,v)});INBOX&&post('https://formsubmit.co/ajax/'+INBOX,n).catch(()=>{});return d})};
 // backup if sending fails: opens the visitor's email app with the inquiry filled in
 const viaMail=subject=>{const url=`mailto:${INBOX}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text.replace(/\n/g,'\r\n'))}`;
  $('again').href=url;$('direct').textContent=`Or write to ${INBOX} directly.`;
@@ -249,7 +250,7 @@ $('f').onsubmit=e=>{e.preventDefault();
  $('err').textContent='';
  const subject=`Coaching inquiry from ${n}`;
  text=`Hi .....,\n\n${m}\n\n---\nName: ${n}\nEmail: ${em}\nInstagram/Discord: ${val('h')||'–'}\nMain goal: ${S.goal||'–'}\nStudent: ${S.student?'yes':'no'}\nUsed code ..... at .....: ${S.code?'yes':'no'}`;
- if(!INBOX){$('err').textContent='Sending isn’t set up yet. Please message ..... on Instagram or Discord for now.';return}
+ if(!INBOX&&!API){$('err').textContent='Sending isn’t set up yet. Please message ..... on Instagram or Discord for now.';return}
  const go=$('go'),lbl=go.querySelector('span');go.disabled=true;lbl.textContent='Sending …';
  sendMail({_subject:subject,Type:'Inquiry',Name:n,email:em,'Instagram/Discord':val('h'),'Main goal':S.goal,Student:S.student?'yes':'no','Used code ..... at .....':S.code?'yes':'no',Message:m,'Privacy consent':'yes',attachment:file})
   .then(()=>{$('sentp').textContent=`Thanks, ${n}! ..... will reply to ${em}.${S.code&&!file?' Send your ..... order screenshot when ..... replies, for your ..... off.':''}`;show('sent')})

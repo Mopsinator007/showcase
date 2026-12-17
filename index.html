@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.3.0/wdth.css">
 <!-- Showcase password (private preview). When the site goes live, delete this line and showcase-gate.js -->
 <script src="showcase-gate.js"></script>
+<script src="placeholders.js" defer></script>
 <script>document.documentElement.classList.add('js')</script>
 <style>
 /* ..... Coaching — a gym at night: quiet graphite, one green accent, Archivo. .....'s photos carry the colour. */
@@ -592,7 +593,7 @@ const DM_IG='https://ig.me/m/.....',DM_DC='https://discord.gg/.....';
 const INBOX='';
 // Request list: the address of the Worker in admin/ (see admin/README.md), e.g. 'https://template-requests.your-name.workers.dev'.
 // While empty, forms go to INBOX by email only, as before.
-const API='';
+const API='https://adminshowcase.itsmadebymo.com';
 const SOC=[['ig','Instagram','https://www.instagram.com/...../'],['tt','TikTok','https://www.tiktok.com/@.....'],['yt','YouTube','https://www.youtube.com/@.....'],['dc','Discord','https://discord.gg/.....']];
 const PI=[['Training','A plan for your level, your equipment and your time, one that grows as you get stronger.',['Exercises, sets and weights','Adjusted when progress stalls','Technique feedback on video']],
  ['Nutrition','Calories and protein that match your goal, with food you actually enjoy.',['Personal targets','Simple guidelines','No banned-food lists']],
@@ -651,7 +652,7 @@ const sendMail=fields=>{const fd=new FormData();fd.append('_template','table');
  if(!API)return post('https://formsubmit.co/ajax/'+INBOX,fd).then(check);
  // with API set, the request is saved in the request list first; the email is only a heads-up (no file) and may fail quietly
  return post(API+'/api/submit',fd,90000).then(check).then(d=>{const n=new FormData();n.append('_template','table');
-  Object.entries(fields).forEach(([k,v])=>{if(k!=='attachment'&&v!=null&&v!=='')n.append(k,v)});post('https://formsubmit.co/ajax/'+INBOX,n).catch(()=>{});return d})};
+  Object.entries(fields).forEach(([k,v])=>{if(k!=='attachment'&&v!=null&&v!=='')n.append(k,v)});INBOX&&post('https://formsubmit.co/ajax/'+INBOX,n).catch(()=>{});return d})};
 
 // --- file picker for order screenshots: click or drop a file; shows name, size and a preview ---
 const MAXB=10*1024*1024; // FormSubmit takes up to 10 MB per message
@@ -689,7 +690,7 @@ if(PK){
   if(!c)return say('Tell ..... where to reach you.',cct);
   if(!f){$('cup').classList.add('bad');return say('Attach a screenshot of your order.')}
   if(!$('cagr').checked)return say('Please tick the box so your claim can be sent.',$('cagr'));
-  if(!INBOX)return say('Sending by email isn’t set up yet. Please send it by DM below.');
+  if(!INBOX&&!API)return say('Sending by email isn’t set up yet. Please send it by DM below.');
   const b=$('csend'),s=b.querySelector('span');b.disabled=true;s.textContent='Sending …';
   sendMail({_subject:`Discount claim: order #${num()} (code ${PK.code})`,Type:'Code discount claim',Shop:PK.name,Code:PK.code,Discount:off||'yes','Order number':'#'+num(),Contact:c,email:isMail(c)?c:'','Privacy consent':'yes',attachment:f})
    .then(()=>{$('cokp').textContent=`..... checks your order and gets back to you at ${c}.`;$('clf').hidden=true;$('cok').hidden=false;$('clf').reset();cup.reset()})
