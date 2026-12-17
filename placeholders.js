@@ -6,7 +6,7 @@ document.head.append(css);
 const SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|TITLE|NOSCRIPT)$/;
 const fix=n=>{
  if(n.nodeType===3){if(!n.data.includes('.....')||SKIP.test(n.parentNode.nodeName)||n.parentNode.classList?.contains('ph'))return;
-  const f=document.createDocumentFragment();n.data.split('.....').forEach((t,i)=>{if(i){const s=document.createElement('span');s.className='ph';s.setAttribute('role','img');s.setAttribute('aria-label','not filled in yet');f.append(s)}if(t)f.append(t)});n.replaceWith(f)}
+  const f=document.createDocumentFragment();n.data.split('.....').forEach((t,i)=>{if(i){const s=document.createElement('span');s.className='ph';s.setAttribute('role','img');s.setAttribute('aria-label','not filled in yet');f.append(s)}if(t)f.append(t)});const d=getComputedStyle(n.parentNode).display;n.replaceWith(/flex|grid/.test(d)?(()=>{const w=document.createElement('span');w.append(f);return w})():f)}
  else if(n.nodeType===1&&!SKIP.test(n.nodeName)){[...n.childNodes].forEach(fix)}};
 const run=()=>{fix(document.body);new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(fix))).observe(document.body,{childList:true,subtree:true})};
 document.readyState==='loading'?addEventListener('DOMContentLoaded',run):run();
