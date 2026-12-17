@@ -1,8 +1,8 @@
-const API='https://showcase.moritz-kaemmer867.workers.dev';
+// API comes from ../config.js. If it is a custom domain, allow it in connect-src in index.html.
 const $=s=>document.querySelector(s);
 const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n==='class')e.className=v;else if(n==='text')e.textContent=v;else if(n.startsWith('on'))e.addEventListener(n.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(n,v===true?'':v)}k.flat().forEach(c=>c!=null&&e.append(c));return e};
-let TOKEN=sessionStorage.getItem('t')||'',DATA=[],FILTER={type:'all',status:'all'},SORT={k:'createdAt',d:-1},OPEN=null,timer;
-const COLS=[['createdAt','Received'],['type','Type'],['name','Name'],['email','Email'],['handle','Instagram / Discord'],['goal','Goal'],['order','Order'],['flags','Flags'],['status','Status'],['message','Message'],['file','File']];
+let TOKEN=sessionStorage.getItem('t')||'',DATA=[],FULL={},TRUNC=false,FILTER={type:'all',status:'all'},SORT={k:'createdAt',d:-1},OPEN=null;
+const COLS=[['createdAt','Received'],['type','Type'],['name','Name'],['email','Email'],['handle','Instagram / Discord'],['goal','Goal'],['order','Order'],['flags','Flags'],['status','Status'],['msg','Message'],['file','File']];
 const toast=t=>{const x=$('#toast');x.textContent=t;x.classList.add('on');clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove('on'),1800)};
 
 async function api(path,opt={}){
@@ -10,20 +10,20 @@ async function api(path,opt={}){
  if(r.status===401&&path!=='/api/login'){signOut();throw new Error('Signed out')}
  return r;
 }
-function signOut(){TOKEN='';sessionStorage.removeItem('t');clearInterval(timer);$('#app').hidden=true;$('#login').hidden=false;$('#pw').value='';$('#pw').focus()}
+function signOut(){TOKEN='';sessionStorage.removeItem('t');$('#app').hidden=true;$('#login').hidden=false;$('#pw').value='';$('#pw').focus()}
 $('#out').onclick=signOut;
 $('#lf').onsubmit=async e=>{e.preventDefault();$('#lerr').textContent='';
  try{const r=await fetch(API+'/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:$('#pw').value})});const d=await r.json();
   if(!r.ok){$('#lerr').textContent=d.error||'Something went wrong';return}
   TOKEN=d.token;sessionStorage.setItem('t',TOKEN);start()}catch{$('#lerr').textContent='Could not reach the server'}};
 
-async function load(){const r=await api('/api/requests');if(!r.ok)return;DATA=(await r.json()).items;render()}
-function start(){$('#login').hidden=true;$('#app').hidden=false;load();clearInterval(timer);
- timer=setInterval(()=>{if(!document.hidden&&!document.activeElement.matches('textarea,input[type=search]'))load()},60000)}
+async function load(){const r=await api('/api/requests');if(!r.ok)return;const d=await r.json();DATA=d.items;TRUNC=d.truncated;render()}
+$('#rf').onclick=()=>{FULL={};load().then(()=>toast('Updated'))};
+function start(){$('#login').hidden=true;$('#app').hidden=false;load()}
 
 // ---- helpers ----
 const T={claim:'Discount claim',inquiry:'Inquiry'},S={new:'New',contacted:'Contacted',done:'Done'};
-const hay=r=>[T[r.type],S[r.status],r.name,r.email,r.handle,r.contact,r.goal,r.order,r.message,r.note,r.shop,r.code,r.student?'student':'',r.usedCode?'code':''].join(' ').toLowerCase();
+const hay=r=>[T[r.type],S[r.status],r.name,r.email,r.handle,r.contact,r.goal,r.order,r.msg,r.student?'student':'',r.usedCode?'code':''].join(' ').toLowerCase();
 const rel=t=>{const s=(t-Date.now())/1000,f=new Intl.RelativeTimeFormat('en',{numeric:'auto'});for(const[u,n]of[['day',86400],['hour',3600],['minute',60]])if(Math.abs(s)>=n)return f.format(Math.round(s/n),u);return 'just now'};
 const igOk=h=>/^@?[A-Za-z0-9._]{1,30}$/.test(h);
 const copy=async(t,label)=>{try{await navigator.clipboard.writeText(t);toast(label+' copied')}catch{toast('Copy failed')}};
@@ -48,7 +48,7 @@ function render(){
  $('#head').replaceChildren(...COLS.map(([k,l])=>el('th',{text:l,'aria-sort':SORT.k===k?(SORT.d>0?'ascending':'descending'):null,onclick:()=>{SORT=SORT.k===k?{k,d:-SORT.d}:{k,d:k==='createdAt'?-1:1};render()}})));
  const rows=view(),body=$('#rows');body.replaceChildren();
  for(const r of rows){
-  const tr=el('tr',{class:'row '+r.status+(OPEN===r.id?' open':''),onclick:e=>{if(e.target.closest('a,button,select'))return;OPEN=OPEN===r.id?null:r.id;render()}},
+  const tr=el('tr',{class:'row '+r.status+(OPEN===r.id?' open':''),onclick:e=>{if(e.target.closest('a,button,select'))return;OPEN=OPEN===r.id?null:r.id;render();if(OPEN)open(r)}},
    el('td',{class:'when',title:new Date(r.createdAt).toLocaleString(),text:rel(r.createdAt)}),
    el('td',{},el('span',{class:'tag '+r.type,text:T[r.type]})),
    el('td',{class:'nm',text:r.name||'–'}),
@@ -56,25 +56,29 @@ function render(){
    el('td',{},r.handle?el('span',{class:'h'},igOk(r.handle)?el('a',{href:'https://www.instagram.com/'+r.handle.replace(/^@/,'')+'/',target:'_blank',rel:'noopener noreferrer',text:r.handle}):el('span',{text:r.handle}),el('button',{class:'mini',type:'button',text:'Copy',onclick:()=>copy(r.handle,'Handle')})):'–'),
    el('td',{text:r.goal||'–'}),
    el('td',{text:r.order?'#'+r.order:'–'}),
-   el('td',{},el('span',{class:'flags'},r.student?el('span',{class:'tag',text:'Student'}):null,r.type==='inquiry'&&r.usedCode?el('span',{class:'tag claim',text:'Code .....'}):null)),
+   el('td',{},el('span',{class:'flags'},r.student?el('span',{class:'tag',text:'Student'}):null,r.type==='inquiry'&&r.usedCode?el('span',{class:'tag claim',text:'Code'}):null)),
    el('td',{},statusSel(r)),
-   el('td',{},el('div',{class:'msg',text:r.message||'–'})),
+   el('td',{},el('div',{class:'msg',text:r.msg||'–'})),
    el('td',{text:r.file?'Yes':'–'}));
   body.append(tr);
   if(OPEN===r.id)body.append(detail(r));
  }
  const none=!rows.length;$('#empty').hidden=!none;$('table').hidden=none;
  $('#empty').textContent=DATA.length?'No requests match.':'No requests yet. They show up here as soon as someone sends the form.';
- $('#foot').textContent=DATA.length?`${rows.length} of ${DATA.length} shown`:'';
+ $('#foot').textContent=DATA.length?`${rows.length} of ${DATA.length} shown`+(TRUNC?' (newest only; older requests are still stored)':''):'';
 }
 
 function statusSel(r){const s=el('select',{class:'st','data-v':r.status,'aria-label':'Status',onchange:async()=>{const v=s.value;const old=r.status;r.status=v;s.dataset.v=v;
   const x=await api('/api/requests/'+r.id,{method:'PATCH',body:JSON.stringify({status:v})});if(!x.ok){r.status=old;toast('Could not save');render()}else render()}},
   ...Object.entries(S).map(([v,l])=>el('option',{value:v,text:l,selected:v===r.status})));return s}
 
-function detail(r){
+async function open(r){if(FULL[r.id])return;const x=await api('/api/requests/'+r.id);if(x.ok){FULL[r.id]=await x.json();if(OPEN===r.id)render()}}
+
+function detail(s){
+ const r=FULL[s.id];
+ if(!r)return el('tr',{class:'det'},el('td',{colspan:COLS.length,text:'Loading …'}));
  const note=el('textarea',{rows:3,placeholder:'Private note (only you see this)','aria-label':'Note',text:r.note||''});
- let t;note.oninput=()=>{clearTimeout(t);t=setTimeout(async()=>{r.note=note.value;const x=await api('/api/requests/'+r.id,{method:'PATCH',body:JSON.stringify({note:note.value})});toast(x.ok?'Note saved':'Could not save')},700)};
+ let t;note.oninput=()=>{clearTimeout(t);t=setTimeout(async()=>{r.note=note.value;s.note=!!note.value;const x=await api('/api/requests/'+r.id,{method:'PATCH',body:JSON.stringify({note:note.value})});toast(x.ok?'Note saved':'Could not save')},700)};
  const dl=el('dl');const add=(k,v)=>v&&dl.append(el('dt',{text:k}),el('dd',{text:v}));
  add('Received',new Date(r.createdAt).toLocaleString());add('Contact given',r.contact&&r.contact!==r.email&&r.contact!==r.handle?r.contact:'');
  if(r.type==='claim'){add('Shop',r.shop);add('Code',r.code);add('Discount',r.discount)}
@@ -88,7 +92,7 @@ function detail(r){
   r.handle?el('button',{class:'btn',type:'button',text:'Copy handle',onclick:()=>copy(r.handle,'Handle')}):null,
   r.email?el('button',{class:'btn',type:'button',text:'Copy email',onclick:()=>copy(r.email,'Email')}):null,
   el('button',{class:'btn bad',type:'button',text:'Delete',onclick:async()=>{if(!confirm('Delete this request'+(r.file?' and its screenshot':'')+' for good? This cannot be undone.'))return;
-   const x=await api('/api/requests/'+r.id,{method:'DELETE'});if(x.ok){DATA=DATA.filter(d=>d.id!==r.id);OPEN=null;render();toast('Deleted')}else toast('Could not delete')}}));
+   const x=await api('/api/requests/'+r.id,{method:'DELETE'});if(x.ok){DATA=DATA.filter(d=>d.id!==r.id);delete FULL[r.id];OPEN=null;render();toast('Deleted')}else toast('Could not delete')}}));
  return el('tr',{class:'det'},el('td',{colspan:COLS.length},el('div',{class:'g'},
   el('div',{},el('h3',{text:'Message'}),el('p',{class:'full',text:r.message||'(no message)'}),dl,acts),
   el('div',{},el('h3',{text:'Note'}),note,el('div',{style:'height:16px'}),shot))));
@@ -97,11 +101,12 @@ function detail(r){
 // ---- search, export, shortcuts ----
 $('#q').oninput=render;
 addEventListener('keydown',e=>{if(e.key==='/'&&!e.target.matches('input,textarea,select')){e.preventDefault();$('#q').focus()}else if(e.key==='Escape'&&e.target.id==='q'){e.target.value='';render();e.target.blur()}});
-$('#csv').onclick=()=>{
+$('#csv').onclick=async()=>{
+ const x=await api('/api/requests?full=1');if(!x.ok)return toast('Could not export');const ids=new Set(view().map(r=>r.id)),all=(await x.json()).items.filter(r=>ids.has(r.id));
  const cols=[['createdAt','Received'],['type','Type'],['name','Name'],['email','Email'],['handle','Instagram / Discord'],['contact','Contact given'],['goal','Goal'],['student','Student'],['usedCode','Used code'],['order','Order'],['status','Status'],['message','Message'],['note','Note']];
  // a leading = + - @ would run as a formula in Excel, so it gets an apostrophe in front
  const cell=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
- const lines=[cols.map(c=>cell(c[1])).join(',')].concat(view().map(r=>cols.map(([k])=>cell(k==='createdAt'?new Date(r.createdAt).toISOString().replace('T',' ').slice(0,19):k==='type'?T[r.type]:k==='student'||k==='usedCode'?(r[k]?'yes':'no'):r[k])).join(',')));
+ const lines=[cols.map(c=>cell(c[1])).join(',')].concat(all.map(r=>cols.map(([k])=>cell(k==='createdAt'?new Date(r.createdAt).toISOString().replace('T',' ').slice(0,19):k==='type'?T[r.type]:k==='student'||k==='usedCode'?(r[k]?'yes':'no'):r[k])).join(',')));
  const a=el('a',{href:URL.createObjectURL(new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv'})),download:'requests-'+new Date().toISOString().slice(0,10)+'.csv'});a.click();URL.revokeObjectURL(a.href);
 };
 
