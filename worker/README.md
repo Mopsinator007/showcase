@@ -5,11 +5,11 @@ The password is a Worker secret, never in this repo.
 
 ## Deploy (once)
 ```
-cd admin
+cd worker
 npm install
 npx wrangler login
 npx wrangler kv namespace create REQUESTS     # copy the id it prints into wrangler.toml
 npx wrangler secret put ADMIN_PASSWORD        # type the password when asked
 npx wrangler deploy                           # prints https://scar-requests.<you>.workers.dev
 ```
-Then put that URL into `const API=''` in `index.html` and `apply.html`. Open the URL to sign in.
+Then put that URL into `const API=''` in `index.html` and `apply.html`. The list page lives at /admin/ on the site.

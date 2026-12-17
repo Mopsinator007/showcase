@@ -4,7 +4,6 @@
 //  POST /api/login             password in, session token out
 //  GET/PATCH/DELETE /api/...   list, update and delete requests, view order screenshots (token needed)
 // Storage: one KV namespace (binding REQUESTS). The password is the Worker secret ADMIN_PASSWORD.
-import PAGE from './admin.html';
 
 const enc = new TextEncoder();
 const json = (o, status = 200, h = {}) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...h } });
@@ -49,7 +48,7 @@ const ttlOpts = (env, createdAt) => {
 function cors(req, env) {
   const o = req.headers.get('origin');
   const ok = o && (env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).includes(o);
-  return ok ? { 'access-control-allow-origin': o, 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type', 'vary': 'origin' } : { vary: 'origin' };
+  return ok ? { 'access-control-allow-origin': o, 'access-control-allow-methods': 'GET, POST, PATCH, DELETE, OPTIONS', 'access-control-allow-headers': 'content-type, authorization', 'vary': 'origin' } : { vary: 'origin' };
 }
 
 // ---- public: store a request from the website ----
@@ -146,20 +145,11 @@ async function admin(req, env, url) {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
-    if (url.pathname === '/api/submit') {
-      if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cors(req, env), 'access-control-max-age': '86400' } });
-      if (req.method === 'POST') return submit(req, env);
-      return json({ error: 'Not found' }, 404);
-    }
-    if (url.pathname.startsWith('/api/')) return admin(req, env, url);
-    if (url.pathname === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n', { headers: { 'content-type': 'text/plain' } });
-    if (url.pathname === '/' && req.method === 'GET') {
-      const nonce = b64u(crypto.getRandomValues(new Uint8Array(16)));
-      return new Response(PAGE.replaceAll('__NONCE__', nonce), { headers: {
-        'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'no-referrer', 'x-frame-options': 'DENY', 'x-content-type-options': 'nosniff',
-        'content-security-policy': `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}'; img-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
-      } });
-    }
-    return new Response('Not found', { status: 404 });
+    if (!url.pathname.startsWith('/api/')) return new Response('Not found', { status: 404, headers: { 'x-robots-tag': 'noindex' } });
+    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cors(req, env), 'access-control-max-age': '86400' } });
+    if (url.pathname === '/api/submit') return req.method === 'POST' ? submit(req, env) : json({ error: 'Not found' }, 404);
+    const r = await admin(req, env, url), h = new Headers(r.headers);
+    for (const [k, v] of Object.entries(cors(req, env))) h.set(k, v);
+    return new Response(r.body, { status: r.status, headers: h });
   },
 };
