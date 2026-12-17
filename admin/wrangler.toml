@@ -1,0 +1,21 @@
+# Request list for Scar Coaching: a Cloudflare Worker with a KV store.
+# Deploy steps are in README.md. Nothing secret lives in this file (the password is a Worker secret).
+name = "scar-requests"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+
+[[kv_namespaces]]
+binding = "REQUESTS"
+id = "REPLACE_WITH_KV_ID"   # printed by: npx wrangler kv namespace create REQUESTS
+
+# the admin page is imported as text
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
+[vars]
+# websites that may send forms here (add the real domain when the site gets one)
+ALLOWED_ORIGINS = "https://mopsinator007.github.io,http://localhost:8765"
+# delete requests automatically after this many days; 0 keeps them until you delete them
+RETENTION_DAYS = "0"
